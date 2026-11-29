@@ -1,85 +1,61 @@
 {
   "schema_version": 1,
   "month": "2026-11",
-  "generated_at": "2026-11-28T05:02:28+00:00",
+  "generated_at": "2026-11-29T05:02:26+00:00",
   "ranked_count": 11,
   "standings": [
     {
       "position": 1,
       "name": "Arthur",
-      "total": 7,
+      "total": 4,
       "positions": {
-        "hustle": 3,
-        "active_days": 2,
+        "hustle": 1,
+        "active_days": 1,
         "calories": 2
       },
       "values": {
-        "hustle": 311.08,
-        "active_days": 24,
+        "hustle": 325.17,
+        "active_days": 25,
         "calories": {
-          "raw": 13188.0,
+          "raw": 13652.0,
           "bonus_applied": false,
-          "adjusted": 13188.0
+          "adjusted": 13652.0
         },
         "distance_km": 169.96,
-        "duration_min": 1787,
-        "duration_label": "29h47"
+        "duration_min": 1862,
+        "duration_label": "31h02"
       },
-      "tiebreak": {
-        "tied_with": [
-          "Bruna",
-          "Diogo"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Bruna": 7.84,
-          "Diogo": 155.55,
-          "Arthur": 169.96
-        },
-        "detail": "Empate em 7 pontos com Bruna, Diogo. Desempatado por maior distância no mês: Arthur 169,96 km, Diogo 155,55 km, Bruna 7,84 km."
-      }
+      "tiebreak": null
     },
     {
       "position": 2,
       "name": "Diogo",
-      "total": 7,
+      "total": 6,
       "positions": {
         "hustle": 2,
-        "active_days": 4,
+        "active_days": 3,
         "calories": 1
       },
       "values": {
-        "hustle": 317.05,
-        "active_days": 22,
+        "hustle": 323.28,
+        "active_days": 23,
         "calories": {
-          "raw": 14241.0,
+          "raw": 14497.0,
           "bonus_applied": false,
-          "adjusted": 14241.0
+          "adjusted": 14497.0
         },
-        "distance_km": 155.55,
-        "duration_min": 1831,
-        "duration_label": "30h31"
+        "distance_km": 169.57,
+        "duration_min": 1862,
+        "duration_label": "31h02"
       },
-      "tiebreak": {
-        "tied_with": [
-          "Bruna",
-          "Arthur"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Bruna": 7.84,
-          "Diogo": 155.55,
-          "Arthur": 169.96
-        },
-        "detail": "Empate em 7 pontos com Bruna, Arthur. Desempatado por maior distância no mês: Arthur 169,96 km, Diogo 155,55 km, Bruna 7,84 km."
-      }
+      "tiebreak": null
     },
     {
       "position": 3,
       "name": "Bruna",
-      "total": 7,
+      "total": 9,
       "positions": {
-        "hustle": 1,
+        "hustle": 3,
         "active_days": 1,
         "calories": 5
       },
@@ -95,19 +71,7 @@
         "duration_min": 1684,
         "duration_label": "28h04"
       },
-      "tiebreak": {
-        "tied_with": [
-          "Diogo",
-          "Arthur"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Bruna": 7.84,
-          "Diogo": 155.55,
-          "Arthur": 169.96
-        },
-        "detail": "Empate em 7 pontos com Diogo, Arthur. Desempatado por maior distância no mês: Arthur 169,96 km, Diogo 155,55 km, Bruna 7,84 km."
-      }
+      "tiebreak": null
     },
     {
       "position": 4,
@@ -241,7 +205,7 @@
           "bonus_applied": false,
           "adjusted": 4042.0
         },
-        "distance_km": 12.53,
+        "distance_km": 12.52,
         "duration_min": 310,
         "duration_label": "5h10"
       },
@@ -314,5 +278,5 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2026-11-27"
+  "data_through": "2026-11-28"
 }

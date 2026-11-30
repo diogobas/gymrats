@@ -1,15 +1,48 @@
 {
   "schema_version": 1,
   "month": "2026-11",
-  "generated_at": "2026-11-29T05:02:26+00:00",
+  "generated_at": "2026-11-30T05:02:27+00:00",
   "ranked_count": 11,
   "standings": [
     {
       "position": 1,
-      "name": "Arthur",
-      "total": 4,
+      "name": "Diogo",
+      "total": 5,
       "positions": {
         "hustle": 1,
+        "active_days": 3,
+        "calories": 1
+      },
+      "values": {
+        "hustle": 327.82,
+        "active_days": 24,
+        "calories": {
+          "raw": 14862.0,
+          "bonus_applied": false,
+          "adjusted": 14862.0
+        },
+        "distance_km": 173.97,
+        "duration_min": 1914,
+        "duration_label": "31h54"
+      },
+      "tiebreak": {
+        "tied_with": [
+          "Arthur"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Diogo": 173.97,
+          "Arthur": 169.96
+        },
+        "detail": "Empate em 5 pontos com Arthur. Desempatado por maior distância no mês: Diogo 173,97 km, Arthur 169,96 km."
+      }
+    },
+    {
+      "position": 2,
+      "name": "Arthur",
+      "total": 5,
+      "positions": {
+        "hustle": 2,
         "active_days": 1,
         "calories": 2
       },
@@ -25,39 +58,26 @@
         "duration_min": 1862,
         "duration_label": "31h02"
       },
-      "tiebreak": null
-    },
-    {
-      "position": 2,
-      "name": "Diogo",
-      "total": 6,
-      "positions": {
-        "hustle": 2,
-        "active_days": 3,
-        "calories": 1
-      },
-      "values": {
-        "hustle": 323.28,
-        "active_days": 23,
-        "calories": {
-          "raw": 14497.0,
-          "bonus_applied": false,
-          "adjusted": 14497.0
+      "tiebreak": {
+        "tied_with": [
+          "Diogo"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Diogo": 173.97,
+          "Arthur": 169.96
         },
-        "distance_km": 169.57,
-        "duration_min": 1862,
-        "duration_label": "31h02"
-      },
-      "tiebreak": null
+        "detail": "Empate em 5 pontos com Diogo. Desempatado por maior distância no mês: Diogo 173,97 km, Arthur 169,96 km."
+      }
     },
     {
       "position": 3,
       "name": "Bruna",
-      "total": 9,
+      "total": 10,
       "positions": {
         "hustle": 3,
         "active_days": 1,
-        "calories": 5
+        "calories": 6
       },
       "values": {
         "hustle": 319.01,
@@ -76,10 +96,10 @@
     {
       "position": 4,
       "name": "Isadora",
-      "total": 11,
+      "total": 12,
       "positions": {
         "hustle": 4,
-        "active_days": 3,
+        "active_days": 4,
         "calories": 4
       },
       "values": {
@@ -99,46 +119,46 @@
     {
       "position": 5,
       "name": "Túlio",
-      "total": 13,
+      "total": 14,
       "positions": {
         "hustle": 5,
-        "active_days": 5,
+        "active_days": 6,
         "calories": 3
       },
       "values": {
-        "hustle": 236.17,
-        "active_days": 18,
+        "hustle": 251.02,
+        "active_days": 19,
         "calories": {
-          "raw": 10736.0,
+          "raw": 11629.0,
           "bonus_applied": false,
-          "adjusted": 10736.0
+          "adjusted": 11629.0
         },
-        "distance_km": 30.3,
-        "duration_min": 1329,
-        "duration_label": "22h09"
+        "distance_km": 33.35,
+        "duration_min": 1413,
+        "duration_label": "23h33"
       },
       "tiebreak": null
     },
     {
       "position": 6,
       "name": "Lorrana",
-      "total": 17,
+      "total": 16,
       "positions": {
         "hustle": 6,
         "active_days": 5,
-        "calories": 6
+        "calories": 5
       },
       "values": {
-        "hustle": 209.89,
-        "active_days": 18,
+        "hustle": 219.01,
+        "active_days": 20,
         "calories": {
-          "raw": 6348.0,
+          "raw": 6778.0,
           "bonus_applied": true,
-          "adjusted": 7617.6
+          "adjusted": 8133.6
         },
-        "distance_km": 4.14,
-        "duration_min": 1213,
-        "duration_label": "20h13"
+        "distance_km": 6.13,
+        "duration_min": 1297,
+        "duration_label": "21h37"
       },
       "tiebreak": null
     },
@@ -205,7 +225,7 @@
           "bonus_applied": false,
           "adjusted": 4042.0
         },
-        "distance_km": 12.52,
+        "distance_km": 12.53,
         "duration_min": 310,
         "duration_label": "5h10"
       },
@@ -278,5 +298,5 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2026-11-28"
+  "data_through": "2026-11-29"
 }

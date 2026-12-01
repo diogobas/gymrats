@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "month": "2026-12",
+  "generated_at": "2026-12-01T12:31:27+00:00",
+  "ranked_count": 2,
+  "standings": [
+    {
+      "position": 1,
+      "name": "Isadora",
+      "total": 3,
+      "positions": {
+        "hustle": 1,
+        "active_days": 1,
+        "calories": 1
+      },
+      "values": {
+        "hustle": 14.19,
+        "active_days": 1,
+        "calories": {
+          "raw": 376.0,
+          "bonus_applied": true,
+          "adjusted": 451.2
+        },
+        "distance_km": 0.0,
+        "duration_min": 79,
+        "duration_label": "1h19"
+      },
+      "tiebreak": null
+    },
+    {
+      "position": 2,
+      "name": "Arthur",
+      "total": 5,
+      "positions": {
+        "hustle": 2,
+        "active_days": 1,
+        "calories": 2
+      },
+      "values": {
+        "hustle": 10.65,
+        "active_days": 1,
+        "calories": {
+          "raw": 362.0,
+          "bonus_applied": false,
+          "adjusted": 362.0
+        },
+        "distance_km": 3.14,
+        "duration_min": 69,
+        "duration_label": "1h09"
+      },
+      "tiebreak": null
+    }
+  ],
+  "excluded": [
+    {
+      "name": "João",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Diogo",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Túlio",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Ricardo",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "William",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Lorena",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Lorrana",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Nathane",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Laíssa",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Andressa",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Paula",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Rayza",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Bruna",
+      "reason": "zero_hustle"
+    }
+  ],
+  "unresolved_ties": [],
+  "provisional": true,
+  "data_through": "2026-12-01",
+  "partial_day": true
+}

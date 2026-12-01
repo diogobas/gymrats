@@ -100,7 +100,7 @@ export function PreviewStep({
         </p>
       )}
 
-      {result.annual_end_date && <p className="note">Corte anual: 2026-01-01 a {result.annual_end_date} · revisão {result.revision}</p>}
+      {result.annual_end_date && <p className="note">Corte anual: {result.annual_end_date.slice(0, 4)}-01-01 a {result.annual_end_date} · revisão {result.revision}</p>}
       {!!result.differences?.length && <details className="panel" open>
         <summary>{result.differences.length} diferenças em relação à apuração anterior</summary>
         <div className="table-scroll"><table><thead><tr><th>Nome</th><th>Métrica</th><th>Período</th><th>Anterior</th><th>Revisado</th></tr></thead>

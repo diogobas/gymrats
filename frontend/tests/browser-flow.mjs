@@ -110,7 +110,7 @@ for (const [label, width, height, partial] of [['desktop',1440,1000,false],['mob
  await until("![...document.querySelectorAll('button')].find(b=>b.textContent==='Ver o resultado').disabled");
  await click('Ver o resultado'); await until("document.body.innerText.includes('Classificação do mês')");
  if (partial) {
-   assert.equal(await evaluate("document.body.textContent.includes('Mês em andamento')"), true);
+   assert.equal(await evaluate("document.body.textContent.includes('Resultado parcial')"), true);
    assert.equal(await evaluate("[...document.querySelectorAll('button')].some(b=>b.textContent.includes('Fechar o mês'))"), false);
    await click('Salvar prévia do mês');
    await until("document.body.textContent.includes('Prévia salva')");

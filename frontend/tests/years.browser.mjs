@@ -115,7 +115,7 @@ for (const [label, width, height] of [['desktop', 1440, 1000], ['mobile', 390, 8
   await until("document.querySelector('.season')?.textContent.includes('Histórico')");
   await send('Page.reload');
   await until("document.querySelector('.season')?.textContent.includes('Histórico')");
-  await navigate('#/mes/2026-12');
+  await navigate('#/mes/2025-11');
   await until("document.body.textContent.includes('Esse mês ainda não foi apurado')");
   await navigate('#/mes/1999-01');
   await until("document.body.textContent.includes('Esse ano não tem resultados publicados')");

@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
       operation:
-        description: Atualizar previas ou fechar um mes revisado
+        description: Atualizacao automatica ou fechamento revisado de compatibilidade
         type: choice
         options: [refresh, close]
         default: refresh
@@ -59,7 +59,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: uv sync --locked --group dev
       - run: npm ci --prefix frontend
-      - name: Coletar e validar as previas
+      - name: Atualizar rankings e fechar meses completos
         if: inputs.operation != 'close'
         env:
           GYMRATS_SESSION_JSON: ${{ secrets.GYMRATS_SESSION_JSON }}
@@ -112,7 +112,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Publish reviewed GymRats rankings"
+          git commit -m "Publish GymRats rankings"
           git push origin HEAD:master
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

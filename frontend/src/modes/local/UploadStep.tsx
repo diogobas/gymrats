@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { monthLabel } from "../../format";
 import { api } from "./api";
+import { firstCollectionYear } from "./months";
 import type { Health, ScreenshotItem } from "./types";
 
 /**
@@ -92,8 +93,8 @@ export function UploadStep({
         <span>Mês</span>
         <input
           type="month"
-          min="2026-01"
-          max={previousMonth() < "2026-12" ? previousMonth() : "2026-12"}
+          min={`${firstCollectionYear}-01`}
+          max={previousMonth()}
           value={month}
           onChange={(event) => onMonth(event.target.value || previousMonth())}
         />

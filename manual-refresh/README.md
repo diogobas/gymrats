@@ -3,43 +3,11 @@
 Serviço Cloudflare Worker independente do site estático. Autentica o administrador
 e permite executar somente `refresh-data.yml` do repositório `diogobas/gymrats`,
 na branch `master`. O cron-job.org e o processo de coleta continuam existentes.
-O mesmo workflow aceita o fechamento de um snapshot revisado; não é necessário
-adicionar secrets nem ampliar as permissões do token do GitHub.
 
-O acumulado público considera somente meses oficialmente fechados. Atualizar
-o mês em andamento não muda totais nem desempates anuais; o mês entra na visão
-**Ano** após a confirmação de fechamento e a publicação.
-
-**Atualizar agora** envia `include_today=true` e inclui atividades do dia atual
-em São Paulo, mesmo no primeiro dia do mês. O resultado é uma prévia com
-`partial_day=true`; o dia em curso não pode ser tratado como um período fechado.
-O agendamento diário mantém o corte até ontem e não substitui uma prévia com
-corte mais recente. Após a virada do mês, um recorte parcial do último dia
-precisa de nova coleta completa antes de ficar disponível para fechamento.
-Empates nas prévias diárias e manuais aparecem como pendentes, com posição
-compartilhada; não interrompem a coleta. Precisam ser revisados antes do
-fechamento definitivo.
-Nomes, valores e posições inconsistentes continuam bloqueando a publicação.
-
-## Fechamento de meses
-
-Na área protegida, abra **Revisar e fechar mês**, selecione o mês e use
-**Abrir / atualizar conferência**. Confira valores, bônus, participantes e
-desempates, marque a confirmação e clique em **Confirmar e fechar**. Acompanhe
-a execução até terminar. O mês passa a definitivo depois da publicação.
-
-`GET /review` lista os meses pendentes. `GET /review?month=YYYY-MM` carrega
-o resultado de um commit fixo; esses arquivos públicos são lidos do GitHub sem
-credenciais de Contents. `POST /close` exige sessão, mês, revisão completa e
-`confirmed: true`. O Worker recusa meses não pendentes, períodos incompletos,
-empates e execuções concorrentes; o job valida novamente o commit, as sete
-tabelas, nomes, valores, períodos, meses anteriores e o resultado publicado.
-Uma revisão desatualizada precisa ser aberta e confirmada novamente.
-
-O fechamento grava os dados em `data/months/` e preserva a prévia original.
-Não coleta novos rankings nem substitui meses já fechados. Atualizações do
-Worker usam `npm run deploy` e preservam os secrets existentes. Publique o
-workflow atualizado antes de disponibilizar o novo painel.
+**Atualizar agora** dispara a mesma rotina do agendamento, com a opção de
+incluir o dia atual em São Paulo. O mês anterior é fechado automaticamente
+na virada e entra no acumulado **Ano**. O novo mês abre com o primeiro dia
+marcado como parcial. O andamento fica disponível no painel até a publicação.
 
 ## Ativação
 
@@ -87,9 +55,8 @@ estiver em `master`, reexecute o workflow `Deploy site` para incorporar a variá
 gh workflow run pages.yml --repo diogobas/gymrats --ref master
 ```
 
-Abra `https://diogobas.github.io/gymrats/#/atualizar`, entre e use **Atualizar agora**.
-Confirme no painel a conclusão e abra o placar atualizado. Não há link nas abas
-públicas; salve o endereço nos favoritos.
+No placar público, clique em **Atualizar**, entre e use **Atualizar agora**.
+Confirme no painel a conclusão e abra o placar atualizado.
 
 ## Segurança e operação
 
@@ -109,7 +76,7 @@ execução. O grupo de concorrência do workflow serializa as coletas.
 
 CORS aceita apenas a origem configurada; a autenticação é obrigatória mesmo para
 clientes fora do navegador. O cliente recebe só o ID, estado, conclusão, horário
-e link das execuções. O caminho oculto é uma conveniência, não uma credencial.
+e link das execuções.
 
 Se uma solicitação falhar ou expirar, consulte o Actions antes de tentar de novo:
 o GitHub pode ter aceitado o disparo antes da interrupção da conexão.

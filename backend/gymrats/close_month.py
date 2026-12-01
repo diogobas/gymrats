@@ -12,7 +12,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .collection.client import CollectorError
-from .collection.service import bounds
+from .collection.service import DEFAULT_CHALLENGE_ID, bounds
 from .core.models import Modality, Period
 from .storage.publisher import Publisher
 from .storage.repository import Repository
@@ -20,31 +20,15 @@ from .storage.schema import month_result_to_dict, tables_from_dict
 from .storage.tally_service import TallyService
 
 
-def close_month(repo, site, month, revision, *, checkout_revision, now=None):
-    if not re.fullmatch(r"[a-f0-9]{40}", revision) or revision != checkout_revision:
-        raise CollectorError(
-            "Os dados mudaram. Reabra a conferência e confirme novamente."
-        )
-    now = now or datetime.now(UTC)
-    first, last = bounds(
-        month, today=now.astimezone(ZoneInfo("America/Sao_Paulo")).date()
-    )
-    if month in repo.months():
-        raise CollectorError(
-            "Este mês já foi fechado; o fechamento não substitui resultados."
-        )
-    path = repo.provisional_path(month)
-    if not path.is_file():
-        raise CollectorError("Não há uma prévia para este mês.")
-    doc = json.loads(path.read_text())
+def validate_complete_preview(repo, month, doc, *, today):
+    first, last = bounds(month, today=today)
     provenance = doc.get("provenance", {})
     if (
         doc.get("month") != month
         or doc.get("provisional") is not True
-        or provenance.get("pending_review") is not True
         or provenance.get("partial_day", False) is not False
         or provenance.get("source") != "gymrats_api"
-        or provenance.get("challenge_id") != 2504035
+        or provenance.get("challenge_id") != DEFAULT_CHALLENGE_ID
         or provenance.get("monthly_start") != first.isoformat()
         or provenance.get("monthly_end") != last.isoformat()
         or provenance.get("annual_start") != f"{first.year}-01-01"
@@ -74,6 +58,31 @@ def close_month(repo, site, month, revision, *, checkout_revision, now=None):
         ):
             raise CollectorError("Confira participantes e valores dos rankings.")
         baseline = names
+    return tables
+
+
+def close_month(repo, site, month, revision, *, checkout_revision, now=None):
+    if not re.fullmatch(r"[a-f0-9]{40}", revision) or revision != checkout_revision:
+        raise CollectorError(
+            "Os dados mudaram. Reabra a conferência e confirme novamente."
+        )
+    now = now or datetime.now(UTC)
+    today = now.astimezone(ZoneInfo("America/Sao_Paulo")).date()
+    bounds(month, today=today)
+    if month in repo.months():
+        raise CollectorError(
+            "Este mês já foi fechado; o fechamento não substitui resultados."
+        )
+    path = repo.provisional_path(month)
+    if not path.is_file():
+        raise CollectorError("Não há uma prévia para este mês.")
+    doc = json.loads(path.read_text())
+    tables = validate_complete_preview(repo, month, doc, today=today)
+    provenance = doc["provenance"]
+    if provenance.get("pending_review") is not True:
+        raise CollectorError(
+            "A prévia não tem o período completo validado para fechamento."
+        )
     tally = TallyService(repo, Publisher(repo, site))
     missing = tally.missing_months(month)
     if missing:

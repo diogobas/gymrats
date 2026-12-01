@@ -18,3 +18,11 @@ it("uses Toronto's date and waits for a complete day in the new month", () => {
   expect(monthOptions(new Date("2026-11-02T16:00:00Z")).at(-1))
     .toEqual({ month: "2026-11", provisional: true });
 });
+
+it("continues collection options across a season boundary", () => {
+  const options = monthOptions(new Date("2027-01-02T16:00:00Z"));
+  expect(options.slice(-2)).toEqual([
+    { month: "2026-12", provisional: false },
+    { month: "2027-01", provisional: true },
+  ]);
+});

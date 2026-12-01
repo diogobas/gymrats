@@ -27,6 +27,7 @@ from .accounts import AccountBindings
 from .client import (
     APP_VERSION,
     DEFAULT_CHALLENGE_ID,
+    FIRST_COLLECTION_YEAR,
     CollectorError,
     redact,
     request_json,
@@ -49,10 +50,12 @@ PLAN = [("month", metric) for metric in METRICS] + [
 def bounds(month, *, closed=True, today=None):
     try:
         first = date.fromisoformat(month + "-01")
-        if first.year != 2026 or first.strftime("%Y-%m") != month:
+        if first.year < FIRST_COLLECTION_YEAR or first.strftime("%Y-%m") != month:
             raise ValueError
     except (TypeError, ValueError):
-        raise CollectorError("Escolha um mês de 2026 no formato YYYY-MM.") from None
+        raise CollectorError(
+            f"Escolha um mês a partir de {FIRST_COLLECTION_YEAR} no formato YYYY-MM."
+        ) from None
     last = first.replace(day=calendar.monthrange(first.year, first.month)[1])
     if closed and last >= (today or datetime.now(ZoneInfo("America/Toronto")).date()):
         raise CollectorError("O mês ainda não terminou.")
@@ -606,12 +609,14 @@ class CollectionService:
                 challenge_id=DEFAULT_CHALLENGE_ID,
                 monthly_start=doc["month"] + "-01",
                 monthly_end=doc["annual_end_date"],
-                annual_start="2026-01-01",
+                annual_start=f"{doc['month'][:4]}-01-01",
                 annual_end=doc["annual_end_date"],
                 revision=revision,
             )
             if automated:
                 provenance.update(automated=True, timezone=self.timezone)
+                if not doc["provisional"]:
+                    provenance["closed_via"] = "daily_refresh"
             if doc["pending_review"]:
                 provenance["pending_review"] = True
             if doc.get("partial_day"):

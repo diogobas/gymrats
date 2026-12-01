@@ -502,6 +502,20 @@ main {
 .refresh-panel h1 { margin-top: 0; font-size: 1.3rem; }
 .refresh-panel input { width: 100%; }
 .refresh-panel__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.refresh-panel__actions .chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.local-tally-steps { padding-left: 1.5rem; }
+.local-tally-steps li { margin-bottom: 1rem; }
+.local-tally-steps pre {
+  overflow-x: auto;
+  padding: 0.6rem;
+  background: var(--surface-2);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+}
 
 .upload {
   display: block;

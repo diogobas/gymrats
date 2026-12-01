@@ -85,12 +85,21 @@ try {
     assert.equal(await evaluate("document.querySelector('.tabs a[href=\"#/atualizar\"]').textContent.trim()"), 'Atualizar');
     await evaluate("document.querySelector('.tabs a[href=\"#/atualizar\"]').click()");
     await until("!!document.querySelector('input[name=password]')");
+    assert.equal(await evaluate("!!document.querySelector('.refresh-panel nav')"), false);
     assert.equal(attempts, 0);
     await evaluate(`['username','password'].forEach(name => {
       const e = document.querySelector('input[name='+name+']');
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'offline-test');
       e.dispatchEvent(new Event('input',{bubbles:true}));
     }); document.querySelector('form').requestSubmit()`);
+    await until("Array.from(document.querySelectorAll('button')).some(b => b.textContent === 'Atualizar agora')");
+    await click('Apurar');
+    await until("document.querySelector('#local-tally-title')?.textContent === 'Apurar no computador'");
+    assert.equal(await evaluate("document.querySelector('a[href=\"http://127.0.0.1:5173/#/admin\"]').target"), '_blank');
+    assert.equal(await evaluate("Array.from(document.querySelectorAll('button')).some(b => b.textContent === 'Atualizar agora')"), false);
+    assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'), false);
+    assert.equal(attempts, 0);
+    await click('Atualizar');
     await until("Array.from(document.querySelectorAll('button')).some(b => b.textContent === 'Atualizar agora')");
     assert.equal(await evaluate("document.body.textContent.includes('Revisar e fechar mês')"), false);
     assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'), false);
@@ -104,5 +113,5 @@ try {
     await until("document.querySelector('.provisional-notice')?.textContent.includes('03/07/2026')");
   }
   assert.deepEqual(errors, []);
-  console.log('Protected refresh passed on desktop and mobile, including fresh results on return.');
+  console.log('Protected refresh and local tally instructions passed on desktop and mobile.');
 } finally { await send('Fetch.disable'); ws.close(); }

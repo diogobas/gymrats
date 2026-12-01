@@ -19,8 +19,10 @@ o corpo habitual `{"ref":"master"}` após o teste.
 
 ## Atualização manual no site
 
-A aba **Atualizar** abre a página de login. Depois de entrar com usuário e
-senha, é possível solicitar uma atualização e acompanhar as execuções recentes.
+A aba **Atualizar** abre a página de login. Depois de entrar com usuário e senha,
+use **Atualizar** para solicitar uma coleta e acompanhar as execuções recentes.
+A aba **Apurar** traz os comandos para iniciar a API e o site local, conferir os
+dados e salvar o resultado.
 
 A tela precisa da configuração descrita em [manual-refresh](../manual-refresh/README.md).
 Enquanto o serviço não estiver conectado, mostra que a atualização manual ainda

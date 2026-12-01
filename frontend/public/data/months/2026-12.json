@@ -1,17 +1,50 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "generated_at": "2026-12-01T12:39:51+00:00",
-  "ranked_count": 2,
+  "generated_at": "2026-12-01T13:31:26+00:00",
+  "ranked_count": 3,
   "standings": [
     {
       "position": 1,
+      "name": "Túlio",
+      "total": 4,
+      "positions": {
+        "hustle": 2,
+        "active_days": 1,
+        "calories": 1
+      },
+      "values": {
+        "hustle": 11.9,
+        "active_days": 1,
+        "calories": {
+          "raw": 666.0,
+          "bonus_applied": false,
+          "adjusted": 666.0
+        },
+        "distance_km": 2.27,
+        "duration_min": 67,
+        "duration_label": "1h07"
+      },
+      "tiebreak": {
+        "tied_with": [
+          "Isadora"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Isadora": 0.0,
+          "Túlio": 2.27
+        },
+        "detail": "Empate em 4 pontos com Isadora. Desempatado por maior distância no mês: Túlio 2,27 km, Isadora 0,00 km."
+      }
+    },
+    {
+      "position": 2,
       "name": "Isadora",
-      "total": 3,
+      "total": 4,
       "positions": {
         "hustle": 1,
         "active_days": 1,
-        "calories": 1
+        "calories": 2
       },
       "values": {
         "hustle": 14.19,
@@ -25,16 +58,26 @@
         "duration_min": 79,
         "duration_label": "1h19"
       },
-      "tiebreak": null
+      "tiebreak": {
+        "tied_with": [
+          "Túlio"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Isadora": 0.0,
+          "Túlio": 2.27
+        },
+        "detail": "Empate em 4 pontos com Túlio. Desempatado por maior distância no mês: Túlio 2,27 km, Isadora 0,00 km."
+      }
     },
     {
-      "position": 2,
+      "position": 3,
       "name": "Arthur",
-      "total": 5,
+      "total": 7,
       "positions": {
-        "hustle": 2,
+        "hustle": 3,
         "active_days": 1,
-        "calories": 2
+        "calories": 3
       },
       "values": {
         "hustle": 10.65,
@@ -58,10 +101,6 @@
     },
     {
       "name": "Diogo",
-      "reason": "zero_hustle"
-    },
-    {
-      "name": "Túlio",
       "reason": "zero_hustle"
     },
     {

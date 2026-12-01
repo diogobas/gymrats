@@ -6,6 +6,11 @@
     "active_days": {
       "month": [
         {
+          "name": "Túlio",
+          "value": 1.0,
+          "reported_position": 1
+        },
+        {
           "name": "Arthur",
           "value": 1.0,
           "reported_position": 1
@@ -18,146 +23,141 @@
         {
           "name": "João",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Diogo",
           "value": 0.0,
-          "reported_position": 3
-        },
-        {
-          "name": "Túlio",
-          "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Ricardo",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "William",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Lorena",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Lorrana",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Nathane",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Laíssa",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Andressa",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Paula",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Rayza",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Bruna",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         }
       ]
     },
     "calories": {
       "month": [
         {
+          "name": "Túlio",
+          "value": 666.0,
+          "reported_position": 1
+        },
+        {
           "name": "Isadora",
           "value": 376.0,
-          "reported_position": 1
+          "reported_position": 2
         },
         {
           "name": "Arthur",
           "value": 362.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "João",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Diogo",
           "value": 0.0,
-          "reported_position": 3
-        },
-        {
-          "name": "Túlio",
-          "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Ricardo",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "William",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Lorena",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Lorrana",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Nathane",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Laíssa",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Andressa",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Paula",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Rayza",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Bruna",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         }
       ]
     },
@@ -169,74 +169,74 @@
           "reported_position": 1
         },
         {
+          "name": "Túlio",
+          "value": 2.27,
+          "reported_position": 2
+        },
+        {
           "name": "Isadora",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "João",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Diogo",
           "value": 0.0,
-          "reported_position": 2
-        },
-        {
-          "name": "Túlio",
-          "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Ricardo",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "William",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Lorena",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Lorrana",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Nathane",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Laíssa",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Andressa",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Paula",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Rayza",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "Bruna",
           "value": 0.0,
-          "reported_position": 2
+          "reported_position": 3
         }
       ],
       "year": [
@@ -267,7 +267,7 @@
         },
         {
           "name": "Túlio",
-          "value": 336.08,
+          "value": 338.35,
           "reported_position": 6
         },
         {
@@ -330,69 +330,69 @@
           "reported_position": 2
         },
         {
+          "name": "Túlio",
+          "value": 67.0,
+          "reported_position": 3
+        },
+        {
           "name": "João",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Diogo",
           "value": 0.0,
-          "reported_position": 3
-        },
-        {
-          "name": "Túlio",
-          "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Ricardo",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "William",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Lorena",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Lorrana",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Nathane",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Laíssa",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Andressa",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Paula",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Rayza",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Bruna",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         }
       ],
       "year": [
@@ -428,7 +428,7 @@
         },
         {
           "name": "Túlio",
-          "value": 12717.0,
+          "value": 12784.0,
           "reported_position": 7
         },
         {
@@ -481,74 +481,74 @@
           "reported_position": 1
         },
         {
+          "name": "Túlio",
+          "value": 11.9,
+          "reported_position": 2
+        },
+        {
           "name": "Arthur",
           "value": 10.65,
-          "reported_position": 2
+          "reported_position": 3
         },
         {
           "name": "João",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Diogo",
           "value": 0.0,
-          "reported_position": 3
-        },
-        {
-          "name": "Túlio",
-          "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Ricardo",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "William",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Lorena",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Lorrana",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Nathane",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Laíssa",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Andressa",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Paula",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Rayza",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         },
         {
           "name": "Bruna",
           "value": 0.0,
-          "reported_position": 3
+          "reported_position": 4
         }
       ]
     }
@@ -564,6 +564,6 @@
     "automated": true,
     "timezone": "America/Sao_Paulo",
     "partial_day": true,
-    "collected_at": "2026-12-01T12:31:27+00:00"
+    "collected_at": "2026-12-01T13:31:26+00:00"
   }
 }

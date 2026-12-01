@@ -10,7 +10,7 @@ from decimal import Decimal
 from ..core.models import Modality, Period
 from ..core.ranking import competition_rank
 from ..core.roster import Roster
-from .client import DEFAULT_CHALLENGE_ID, CollectorError
+from .client import DEFAULT_CHALLENGE_ID, FIRST_COLLECTION_YEAR, CollectorError
 
 
 def account_key(identity: int) -> str:
@@ -48,12 +48,15 @@ class AccountBindings:
                 "Configuração de contas inválida: collection-accounts.json."
             )
         for key, rule in self.retired.items():
+            last_month = rule.get("last_month") if isinstance(rule, dict) else None
             if (
                 not isinstance(rule, dict)
                 or rule.get("replacement") not in self.names
                 or key in self.names
                 or key in self.ignored
-                or not re.fullmatch(r"2026-(?:0[1-9]|1[01])", rule.get("last_month", ""))
+                or not isinstance(last_month, str)
+                or not re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", last_month)
+                or int(last_month[:4]) < FIRST_COLLECTION_YEAR
                 or not isinstance(rule.get("opening_values"), dict)
                 or any(
                     type(rule["opening_values"].get(metric)) not in (int, float)
@@ -85,7 +88,7 @@ class AccountBindings:
                     if current:
                         score += Decimal(str(current["score"]))
                     replacements[key] = (name, score)
-            elif period == "year":
+            elif period == "year" and month[:4] == last_month[:4]:
                 # Preserve the old account's history through the reviewed cutoff;
                 # never include its activities from the replacement month onward.
                 if replacement not in by_key:

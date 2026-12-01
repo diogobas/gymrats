@@ -15,6 +15,7 @@ BASE_URL = "https://www.gymrats.app/api"
 MAX_BYTES = 64 * 1024 * 1024
 APP_VERSION = "2026.10.25"
 DEFAULT_CHALLENGE_ID = 2504035
+FIRST_COLLECTION_YEAR = 2026
 AUTH_PATHS = {"/tokens", "/accounts/email_confirmation", "/accounts/sign_in"}
 SECRET_KEYS = {
     "token",

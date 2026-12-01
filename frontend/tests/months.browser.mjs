@@ -59,7 +59,7 @@ for (const [label, width, height] of [['desktop', 1440, 1000], ['mobile', 390, 8
     await until(`document.querySelector('.picker .is-current')?.getAttribute('href') === '#/mes/${entry.month}' && document.querySelectorAll('.standings button.row').length === ${doc.ranked_count} && (${ready})`);
     assert.equal(await evaluate("document.querySelectorAll('.picker a').length"), index.months.filter(item => item.year === entry.year).length);
     assert.equal(await evaluate("document.body.textContent.includes('Apurado à mão')"), false);
-    assert.equal(await evaluate("document.body.textContent.includes('Mês em andamento')"), !!entry.provisional && !entry.pending_review);
+    assert.equal(await evaluate("document.body.textContent.includes('Resultado parcial')"), !!entry.provisional);
     assert.equal(await evaluate("document.body.textContent.includes('Hustle desconsiderado neste mês.')"), !!doc.ignore_hustle);
     if (doc.ranked_count > 0) {
       await evaluate("(() => { const row = document.querySelector('.standings button.row'); if (row.getAttribute('aria-expanded') !== 'true') row.click(); })()");

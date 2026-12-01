@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { formatTimestamp } from "../format";
-import CloseMonthPanel from "./CloseMonthPanel";
 import { request, RequestError, type Run } from "./refreshApi";
 
 type Session = { token: string; expires: number };
@@ -78,7 +77,7 @@ export default function RefreshPanel() {
         <label className="field"><span>Senha</span><input name="password" type="password" autoComplete="current-password" required maxLength={1000} disabled={busy} /></label>
         <button className="button" disabled={busy}>{busy ? "Entrando…" : "Entrar"}</button>
       </form> : <>
-        <p className="note">A atualização manual inclui as atividades de hoje, no horário de São Paulo. O dia atual aparece como parcial; a rotina diária usa dias completos.</p>
+        <p className="note">A atualização manual inclui as atividades de hoje, no horário de São Paulo. O dia atual aparece como parcial.</p>
         <div className="refresh-panel__actions">
           <button type="button" className="button" disabled={busy || active} onClick={() => { void start(); }}>{busy ? "Solicitando…" : active ? "Atualização em andamento" : "Atualizar agora"}</button>
           <button type="button" className="button button--ghost" disabled={busy} onClick={() => { setSession(null); setNotice(""); setError(""); }}>Sair</button>
@@ -91,11 +90,6 @@ export default function RefreshPanel() {
             {run.status === "completed" && run.conclusion === "success" && <a href={import.meta.env.BASE_URL}>Abrir site atualizado</a>}
           </li>)}
         </ul>
-        <CloseMonthPanel token={session.token} disabled={busy || active} onBusy={setBusy}
-          onError={handleError} onStarted={run => {
-            setPending(run);
-            setNotice("Fechamento solicitado. Aguarde a conclusão da execução e da publicação antes de conferir o placar.");
-          }} />
       </>}
     {notice && <p role="status">{notice}</p>}
     {error && <p className="status--error" role="alert">{error}</p>}

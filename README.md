@@ -533,7 +533,7 @@ separou os dois.
 ## Coleta pela interface local
 
 Inicie a API e o frontend com os comandos de desenvolvimento acima e abra
-`#/admin`. Selecione um mês encerrado de 2026 (o padrão é o mês anterior),
+`#/admin`. Selecione um mês encerrado (o padrão é o mês anterior),
 conecte a conta pelo código de e-mail e clique em **Buscar dados do GymRats**.
 A conta e o vínculo com o clube são validados antes de substituir a sessão
 anterior. Token, assinatura e nonce ficam no backend; o código não é salvo.
@@ -690,14 +690,10 @@ commit e deploy.
 ### Atualização manual com atividades de hoje
 
 Na área protegida `#/atualizar`, **Atualizar agora** inclui o dia atual em São
-Paulo e permite publicar a prévia de um novo mês desde o primeiro dia. O dia
-do corte fica marcado como parcial na visão mensal. O acumulado permanece
-restrito aos meses oficialmente fechados. O workflow aceita
-`include_today=true`; pelo terminal, use `gymrats.refresh_daily --include-today`
-com os demais argumentos habituais. O padrão da rotina diária continua sendo
-até ontem. Uma coleta com corte anterior não substitui uma prévia mais recente.
-O último dia de um mês, coletado ainda em andamento, exige nova coleta completa
-depois da virada antes de poder ser fechado. Veja [automação](docs/automation.md).
+Paulo com a indicação de dia parcial. Na virada, a rotina fecha o mês anterior,
+atualiza **Ano** e abre o mês seguinte com o primeiro dia parcial. Nos demais
+dias, a rotina diária coleta até ontem e preserva prévias mais recentes.
+Veja [automação](docs/automation.md).
 
 ### Base da API de 2026 com complemento de Thamyres
 

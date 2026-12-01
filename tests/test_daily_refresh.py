@@ -61,6 +61,7 @@ def fake_session(private, monkeypatch, now, *, fail_at=None, changed_members=Fal
                 "status": "success",
                 "data": [{"id": 2504035, "joined_at": "2026-01-01"}],
             }
+        assert path == "/challenges/2504035/rankings"
         calls.append(dict(kwargs["params"]))
         if len(calls) == fail_at:
             raise CollectorError("HTTP 429. Limite atingido.")
@@ -95,8 +96,9 @@ def test_midnight_sao_paulo_is_a_different_day_than_toronto(synthetic, monkeypat
         {
             "month": "2026-10",
             "through": "2026-10-27",
-            "pending_review": False,
+            "closed": False,
             "changed": True,
+            "pending_ties": False,
         }
     ]
     assert len(calls) == 7
@@ -110,28 +112,61 @@ def test_midnight_sao_paulo_is_a_different_day_than_toronto(synthetic, monkeypat
     assert before_files(repo, site) == again
 
 
-def test_rollover_prepares_previous_month_without_closing_it(synthetic, monkeypatch):
+def test_rollover_closes_previous_month_and_opens_next(synthetic, monkeypatch):
     repo, site, private = synthetic
     now = datetime(2026, 11, 1, 3, 0, tzinfo=UTC)
     session, calls = fake_session(private, monkeypatch, now)
     report = refresh(repo, site, private, session, now=now)
+    assert [(item["month"], item["closed"]) for item in report] == [
+        ("2026-10", True),
+        ("2026-11", False),
+    ]
     assert report[0]["through"] == "2026-10-31"
-    assert report[0]["pending_review"] is True
-    assert not repo.month_path("2026-10").exists()
-    assert repo.provisional_info("2026-10")["pending_review"] is True
-    assert {p["end_date"] for p in calls} == {"2026-10-31"}
-    # November starts after its first complete day, while October awaits review.
-    now = datetime(2026, 11, 2, 3, 0, tzinfo=UTC)
-    session, calls = fake_session(private, monkeypatch, now)
-    report = refresh(repo, site, private, session, now=now)
-    assert [r["month"] for r in report] == ["2026-11"]
-    assert len(calls) == 7
+    assert repo.month_path("2026-10").is_file()
+    assert not repo.provisional_info("2026-10")
+    assert [p["end_date"] for p in calls] == ["2026-10-31"] * 7 + ["2026-11-01"] * 7
+    index = json.loads((site / "index.json").read_text())
+    assert index["latest_completed_month"] == "2026-10"
+    assert index["latest_month"] == "2026-11"
+    assert index["months"][-1]["partial_day"] is True
     season = json.loads((site / "season/2026.json").read_text())
-    assert season["months"] == [f"2026-{number:02d}" for number in range(1, 10)]
+    assert season["months"] == [f"2026-{number:02d}" for number in range(1, 11)]
+    assert season["data_through"] == "2026-10-31"
     assert season["closed_only"] is True
     assert not season.get("provisional")
-    assert len(season["months"]) == len(set(season["months"]))
-    assert "2026-10" not in repo.months()
+    before = before_files(repo, site)
+    assert refresh(repo, site, private, session, now=now) == []
+    assert before_files(repo, site) == before
+
+    tomorrow = datetime(2026, 11, 2, 3, 0, tzinfo=UTC)
+    session, calls = fake_session(private, monkeypatch, tomorrow)
+    report = refresh(repo, site, private, session, now=tomorrow)
+    assert [r["month"] for r in report] == ["2026-11"]
+    assert len(calls) == 7
+    assert not repo.provisional_info("2026-11").get("partial_day")
+
+
+def test_rollover_reuses_the_complete_preview(synthetic, monkeypatch):
+    repo, site, private = synthetic
+    last_day = datetime(2026, 10, 31, 15, 0, tzinfo=UTC)
+    session, _ = fake_session(private, monkeypatch, last_day)
+    refresh(repo, site, private, session, now=last_day, include_today=True)
+    path = repo.provisional_path("2026-10")
+    preview = json.loads(path.read_text())
+    preview["provenance"].pop("partial_day")
+    preview["provenance"]["pending_review"] = True
+    path.write_text(json.dumps(preview))
+
+    now = datetime(2026, 11, 1, 3, 0, tzinfo=UTC)
+    session, calls = fake_session(private, monkeypatch, now)
+    report = refresh(repo, site, private, session, now=now)
+    assert report[0]["closed"] is True
+    assert [p["end_date"] for p in calls] == ["2026-11-01"] * 7
+    official = json.loads(repo.month_path("2026-10").read_text())
+    assert official["tables"] == preview["tables"]
+    assert official["provenance"]["closed_via"] == "daily_refresh"
+    assert "pending_review" not in official["provenance"]
+    assert json.loads(path.read_text()) == preview
 
 
 def test_missed_rollover_catches_up_atomically(synthetic, monkeypatch):
@@ -150,7 +185,7 @@ def test_manual_refresh_opens_november_on_first_day(synthetic, monkeypatch):
     repo.write_tables("2026-10", repo.tables("2026-09"))
     Publisher(repo, site).publish()
     now = datetime(2026, 11, 1, 15, 0, tzinfo=UTC)
-    assert targets(repo, now) == []
+    assert targets(repo, now) == targets(repo, now, include_today=True)
     assert [
         (month, end.isoformat()) for month, end in targets(repo, now, include_today=True)
     ] == [("2026-11", "2026-11-01")]
@@ -161,8 +196,9 @@ def test_manual_refresh_opens_november_on_first_day(synthetic, monkeypatch):
         {
             "month": "2026-11",
             "through": "2026-11-01",
-            "pending_review": False,
+            "closed": False,
             "changed": True,
+            "pending_ties": False,
         }
     ]
     assert len(calls) == 7
@@ -200,11 +236,12 @@ def test_partial_last_day_cannot_be_closed_and_daily_refresh_completes_it(
     report = refresh(repo, site, private, session, now=now)
     # Same tables and same cutoff; the partial/complete metadata still changes.
     assert report[0]["changed"] is True
-    assert len(calls) == 7
-    info = repo.provisional_info("2026-10")
-    assert info["pending_review"] is True
-    assert not info.get("partial_day")
-    assert "2026-10" in repo.complete_provisional_months()
+    assert report[0]["closed"] is True
+    assert len(calls) == 14
+    official = json.loads(repo.month_path("2026-10").read_text())
+    assert official["provenance"]["monthly_end"] == "2026-10-31"
+    assert "partial_day" not in official["provenance"]
+    assert not repo.provisional_info("2026-10")
 
 
 def test_daily_refresh_never_rolls_back_a_more_recent_manual_snapshot(
@@ -251,7 +288,7 @@ def test_manual_and_daily_ties_are_visible_but_invalid_data_blocks_publication(
     assert document["unresolved_ties"] == [["Arthur", "Diogo"]]
     assert {row["position"] for row in document["standings"]} == {1}
     assert not repo.month_path("2026-10").exists()
-    # The following daily update must also publish the tie, without closing it.
+    # Shared positions survive the daily update and an automatic close.
     tomorrow = datetime(2026, *daily_date, 15, 0, tzinfo=UTC)
     monkeypatch.setattr(
         "gymrats.collection.service.date_in_timezone", lambda _: tomorrow.date()
@@ -259,12 +296,14 @@ def test_manual_and_daily_ties_are_visible_but_invalid_data_blocks_publication(
     report = refresh(repo, site, private, session, now=tomorrow)
     assert report[0]["pending_ties"] is True
     document = json.loads((site / "months/2026-10.json").read_text())
-    assert document["provisional"] is True
-    assert bool(document.get("pending_review")) is (daily_date == (11, 1))
+    closing = daily_date == (11, 1)
+    assert report[0]["closed"] is closing
+    assert bool(document.get("provisional")) is not closing
+    assert not document.get("pending_review")
     assert not document.get("partial_day")
     assert document["unresolved_ties"] == [["Arthur", "Diogo"]]
     assert {row["position"] for row in document["standings"]} == {1}
-    assert not repo.month_path("2026-10").exists()
+    assert repo.month_path("2026-10").exists() is closing
 
 
 def test_intraday_mode_rejects_future_cutoffs_and_closed_collection(
@@ -293,18 +332,12 @@ def test_intraday_mode_rejects_future_cutoffs_and_closed_collection(
         service.start("2026-09", False, include_today=True)
 
 
-def test_intraday_targets_use_sao_paulo_date_and_stay_in_2026(synthetic):
+def test_intraday_targets_use_sao_paulo_date(synthetic):
     repo, _, _ = synthetic
     before_midnight = datetime(2026, 11, 1, 2, 59, tzinfo=UTC)
     after_midnight = datetime(2026, 11, 1, 3, 0, tzinfo=UTC)
     assert targets(repo, before_midnight, include_today=True)[-1][0] == "2026-10"
     assert targets(repo, after_midnight, include_today=True)[-1][0] == "2026-11"
-    assert all(
-        month.startswith("2026-")
-        for month, _ in targets(
-            repo, datetime(2027, 1, 2, 3, tzinfo=UTC), include_today=True
-        )
-    )
 
 
 def test_changed_participants_do_not_replace_the_site(synthetic, monkeypatch):
@@ -409,13 +442,22 @@ def test_account_filtering_preserves_validation_and_reports_safe_issue_counts(
     assert before_files(repo, site) == before
 
 
-@pytest.mark.parametrize("month", [10, 11])
+@pytest.mark.parametrize(
+    ("month", "last_month", "expected_month", "expected_year"),
+    [
+        ("2026-10", "2026-10", 13, 13),
+        ("2026-11", "2026-10", 3, 13),
+        ("2027-01", "2026-12", 3, 3),
+    ],
+)
 def test_replacement_keeps_history_but_only_new_account_scores_after_switch(
-    synthetic, monkeypatch, month
+    synthetic, monkeypatch, month, last_month, expected_month, expected_year
 ):
     repo, site, private = synthetic
-    if month == 11:
-        repo.write_tables("2026-10", repo.tables("2026-09"))
+    for number in range(10, 13):
+        previous = f"2026-{number:02d}"
+        if previous < month:
+            repo.write_tables(previous, repo.tables("2026-09"))
     (repo.root / "collection-accounts.json").write_text(
         json.dumps(
             {
@@ -423,14 +465,14 @@ def test_replacement_keeps_history_but_only_new_account_scores_after_switch(
                 "retired": {
                     account_key(1): {
                         "replacement": account_key(99),
-                        "last_month": "2026-10",
+                        "last_month": last_month,
                         "opening_values": {"distance": 0, "duration": 0},
                     }
                 },
             }
         )
     )
-    now = datetime(2026, month, 4, 15, 0, tzinfo=UTC)
+    now = datetime.fromisoformat(f"{month}-04T15:00:00+00:00")
     session, _ = fake_session(private, monkeypatch, now)
     transport = session.transport
 
@@ -438,7 +480,7 @@ def test_replacement_keeps_history_but_only_new_account_scores_after_switch(
         response = transport(path, **kwargs)
         if path.endswith("/rankings"):
             # The retired account keeps logging activity after the switch.
-            response["data"][0]["score"] = "200" if month == 11 else "10"
+            response["data"][0]["score"] = "200" if month > last_month else "10"
             response["data"].append(
                 {"account": {"id": 99, "full_name": "New name"}, "score": "3", "rank": 3}
             )
@@ -447,11 +489,11 @@ def test_replacement_keeps_history_but_only_new_account_scores_after_switch(
     session.transport = two_accounts
     before = {p: p.read_bytes() for p in (repo.root / "months").glob("*.json")}
     assert refresh(repo, site, private, session, now=now)[0]["changed"]
-    tables = repo.public_tables(f"2026-{month:02d}")
+    tables = repo.public_tables(month)
     assert set(tables.names(Modality.HUSTLE)) == {"Arthur", "Diogo"}
-    assert tables.value_for("Arthur", Modality.HUSTLE) == (13 if month == 10 else 3)
+    assert tables.value_for("Arthur", Modality.HUSTLE) == expected_month
     for modality in (Modality.DISTANCE, Modality.DURATION):
-        assert tables.value_for("Arthur", modality, Period.YEAR) == 13
+        assert tables.value_for("Arthur", modality, Period.YEAR) == expected_year
     assert all(p.read_bytes() == value for p, value in before.items())
 
 
@@ -475,11 +517,55 @@ def test_sao_paulo_date_and_year_boundaries(synthetic):
     before_midnight = datetime(2026, 10, 28, 2, 59, tzinfo=UTC)
     assert targets(repo, before_midnight)[0][1].isoformat() == "2026-10-26"
     assert targets(repo, datetime(2026, 1, 1, 3, tzinfo=UTC)) == []
-    assert targets(repo, datetime(2027, 1, 1, 3, tzinfo=UTC))[-1][0] == "2026-12"
-    assert all(
-        month.startswith("2026-")
-        for month, _ in targets(repo, datetime(2027, 1, 2, 3, tzinfo=UTC))
-    )
+    before_new_year = datetime(2027, 1, 1, 2, 59, tzinfo=UTC)
+    new_year = datetime(2027, 1, 1, 3, tzinfo=UTC)
+    assert targets(repo, before_new_year, include_today=True)[-1][0] == "2026-12"
+    assert [month for month, _ in targets(repo, new_year)[-2:]] == [
+        "2026-12",
+        "2027-01",
+    ]
+
+
+def test_new_year_reuses_challenge_and_starts_a_separate_season(synthetic, monkeypatch):
+    repo, site, private = synthetic
+    for month in ("2026-10", "2026-11"):
+        repo.write_tables(month, repo.tables("2026-09"))
+    now = datetime(2027, 1, 1, 3, tzinfo=UTC)
+    session, calls = fake_session(private, monkeypatch, now)
+    transport = session.transport
+
+    def january_roster_change(path, **kwargs):
+        response = transport(path, **kwargs)
+        if (
+            path.endswith("/rankings")
+            and dict(kwargs["params"])["end_date"] == "2027-01-01"
+        ):
+            response["data"] = response["data"][:1]
+        return response
+
+    session.transport = january_roster_change
+    report = refresh(repo, site, private, session, now=now)
+    assert [(item["month"], item["closed"]) for item in report] == [
+        ("2026-12", True),
+        ("2027-01", False),
+    ]
+    assert {params["start_date"] for params in calls[:7]} == {"2026-12-01", "2026-01-01"}
+    assert {params["start_date"] for params in calls[7:]} == {"2027-01-01"}
+    december = json.loads(repo.month_path("2026-12").read_text())
+    january = json.loads(repo.provisional_path("2027-01").read_text())
+    assert december["provenance"]["challenge_id"] == january["provenance"]["challenge_id"]
+    assert january["provenance"]["annual_start"] == "2027-01-01"
+    assert january["provenance"]["partial_day"] is True
+    assert repo.public_tables("2027-01").names(Modality.HUSTLE) == ("Arthur",)
+    index = json.loads((site / "index.json").read_text())
+    assert index["latest_month"] == "2027-01"
+    assert index["latest_completed_month"] == "2026-12"
+    old_season = json.loads((site / "season/2026.json").read_text())
+    assert len(old_season["months"]) == 12
+    assert old_season["data_through"] == "2026-12-31"
+    new_season = json.loads((site / "season/2027.json").read_text())
+    assert new_season["months"] == []
+    assert new_season["standings"] == []
 
 
 def test_raw_archive_excludes_session_and_does_not_put_key_in_command(

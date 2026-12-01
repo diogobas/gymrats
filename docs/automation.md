@@ -17,12 +17,10 @@ cron-job.org no corpo `{"ref":"master","inputs":{"force_publish":true}}`.
 Ele republica os dados validados sem alterar valores ou a data de corte. Restaure
 o corpo habitual `{"ref":"master"}` após o teste.
 
-## Área oculta no site
+## Atualização manual no site
 
-A tela `https://diogobas.github.io/gymrats/#/atualizar` permite entrar com
-usuário e senha, solicitar a atualização e acompanhar as execuções recentes.
-Ela não aparece nas abas públicas. Conhecer o endereço não autoriza o disparo:
-o serviço valida o login antes de consultar ou iniciar execuções.
+A aba **Atualizar** abre a página de login. Depois de entrar com usuário e
+senha, é possível solicitar uma atualização e acompanhar as execuções recentes.
 
 A tela precisa da configuração descrita em [manual-refresh](../manual-refresh/README.md).
 Enquanto o serviço não estiver conectado, mostra que a atualização manual ainda
@@ -32,9 +30,9 @@ O cron-job.org continua responsável pelo agendamento diário.
 
 O botão **Atualizar agora** usa o mesmo `refresh-data.yml`, em `master`, com
 `include_today=true`: inclui as atividades do dia atual em São Paulo, inclusive
-no primeiro dia do mês. O último dia do recorte fica explicitamente parcial,
-e a coleta não fecha meses. O cron-job.org continua usando o padrão
-`include_today=false`, com dados até ontem.
+no primeiro dia do mês. O último dia do recorte fica explicitamente parcial. O cron-job.org usa
+`include_today=false`: coleta até ontem, exceto no primeiro dia do mês,
+quando publica o dia em andamento para abrir o novo placar.
 Uma solicitação aceita aparece como aguardando execução; só o workflow completo,
 incluindo a publicação quando há mudanças, confirma a conclusão. A tela consulta
 o andamento a cada dez segundos. Você pode fechá-la depois de solicitar: o
@@ -45,50 +43,19 @@ O serviço reutiliza uma execução ativa quando a encontra e limita os disparos
 manuais. A concorrência já configurada no workflow mantém as coletas em série,
 inclusive se o agendamento diário coincidir com um disparo manual.
 
-Uma prévia manual mais recente não é substituída por uma coleta diária com
-corte anterior. No último dia do mês, a prévia do próprio dia ainda não fica
-disponível para fechamento; após a virada, a rotina diária coleta o período
-completo antes de marcar **Aguardando fechamento**, mesmo se os valores forem
-iguais. O indicador `partial_day` permanece na prévia mensal enquanto
-o recorte terminar em um dia coletado parcialmente.
+Uma prévia manual mais recente é preservada quando o corte diário é anterior.
+Na primeira execução após a virada em São Paulo, a rotina fecha o mês anterior
+com o recorte completo, recalcula **Ano** e abre o novo placar. Se já houver uma
+prévia automatizada completa, suas tabelas são reaproveitadas. Um recorte parcial
+do último dia exige nova coleta. A abertura e o fechamento são publicados juntos.
 
-O acumulado público inclui apenas os meses oficialmente fechados. Atualizar
-uma prévia não altera colunas, totais, participantes ou desempates da visão
-**Ano**. O corte de distância e duração anuais também é o do último mês fechado.
-Um mês novo entra no acumulado somente depois da confirmação de fechamento
-e da publicação. As simulações do admin local ficam identificadas como prévias.
+O acumulado público inclui os meses fechados e usa os valores anuais de
+distância e duração até o fim do último mês fechado. Empates que permanecem
+após todos os critérios têm posição compartilhada e aviso no placar.
+Dados inconsistentes continuam bloqueando a publicação.
 
-Empates sem critério aparecem nas prévias diárias e manuais com posição
-compartilhada e aviso visível. Eles não são resolvidos arbitrariamente nem
-interrompem a atualização diária. O fechamento definitivo continua exigindo
-a revisão dos empates. Avisos de nomes, valores ou posições inconsistentes
-continuam bloqueando a publicação.
-
-### Conferência e fechamento pelo site
-
-Após entrar, use **Revisar e fechar mês**. Selecione o período e clique em
-**Abrir / atualizar conferência**. As linhas mostram os valores, bônus e
-desempates; os participantes excluídos também aparecem. Marque a confirmação
-de revisão e clique em **Confirmar e fechar**. O endereço `#/apurar` também
-abre essa área protegida; o endereço principal continua sendo `#/atualizar`.
-
-O fechamento usa a prévia completa já salva, sem nova coleta. A conferência
-fica vinculada ao commit exato do repositório. Se qualquer dado mudar antes do
-disparo ou enquanto o job aguarda, o fechamento é recusado: reabra a conferência
-e confirme outra vez. Meses ainda em andamento, cortes incompletos, empates
-pendentes e meses anteriores ausentes impedem o fechamento. Resultados já
-fechados não são substituídos por essa ação.
-
-O workflow recebe `operation=close`, `month` e `reviewed_revision`, valida o
-snapshot e promove as mesmas tabelas de `data/previews/` para `data/months/`,
-registrando data e revisão da aprovação. A prévia original é preservada para
-auditoria. O acumulado é recalculado sem duplicar o mês. Testes e build passam
-antes do commit e da publicação; só a conclusão da execução confirma o resultado
-público. O mesmo grupo de concorrência serializa fechamento e atualização diária.
-
-Se houver falha depois do commit, a versão anterior pode continuar publicada.
-Confira o erro no Actions e reexecute a publicação com `force_publish=true`;
-não tente substituir o mês fechado para resolver uma falha de deploy.
+Se houver falha de deploy depois do commit, reexecute com
+`force_publish=true` para republicar os dados fechados.
 
 ## Disparo pelo cron-job.org
 
@@ -193,22 +160,23 @@ e [limitações do agendador do Actions](https://docs.github.com/en/actions/refe
 
 ## O que ele atualiza
 
-- Consulta os sete rankings até o dia anterior em São Paulo.
+- Consulta os sete rankings de cada mês que precisa de coleta.
 - Valida período, valores, participantes, nomes conhecidos e desempates.
-- Atualiza apenas `data/previews/` e os JSONs públicos correspondentes.
+- Grava meses fechados em `data/months/`, prévias em `data/previews/` e publica os JSONs.
 - Executa a regressão e o build antes de versionar os dados.
 - Publica no Pages explicitamente: pushes feitos com `GITHUB_TOKEN` não disparam
   outro workflow de push.
 - Não faz commit quando os dados e o corte não mudaram.
 
-O fechamento definitivo continua manual. Na virada do mês, a última prévia do
-mês anterior recebe o corte do último dia e fica **Aguardando fechamento**.
-Mesmo com o corte completo, essa prévia continua fora do acumulado anual até
-a confirmação de fechamento. Se o job perder a virada do mês,
-recupera os períodos pendentes antes de publicar qualquer alteração.
+Se o job perder a virada do mês, recupera os períodos pendentes em ordem
+cronológica antes de publicar qualquer alteração. Os meses já fechados e as
+prévias originais são preservados para auditoria.
 
-O clube continua limitado a 2026. A rotina não cria uma temporada de 2027.
-Quando todos os períodos elegíveis já estiverem completos, não há nova coleta.
+O mesmo desafio do GymRats é usado na virada do ano. Dezembro fecha no
+acumulado do ano anterior e janeiro abre uma nova temporada. As consultas
+anuais de distância e duração começam em 1º de janeiro da temporada aberta.
+A primeira coleta de janeiro aceita diferenças entre os participantes já
+cadastrados. Novas contas precisam ser identificadas no cadastro.
 
 ## Credenciais e respostas originais
 
@@ -272,10 +240,9 @@ log, sem divulgar nomes privados ou respostas da API. Os detalhes ficam no
 artefato criptografado.
 
 Coleta incompleta, nomes novos, participantes divergentes, dados inconsistentes,
-correções manuais ou falha de publicação interrompem o job. Empates pendentes
-aparecem na prévia e impedem apenas o fechamento definitivo. A versão anterior
-do site permanece disponível. Consulte o run do Actions e retome a conferência
-no admin local; a automação não altera cadastro nem bônus por conta própria.
+correções manuais ou falha de publicação interrompem o job. A versão anterior
+do site permanece disponível. Consulte a execução no Actions para identificar
+os dados que precisam de correção.
 
 Se a sessão expirar, faça login por código no admin local e renove o secret:
 

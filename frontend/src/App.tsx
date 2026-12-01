@@ -6,7 +6,7 @@ import { YearPicker } from "./components/YearPicker";
 import { source } from "./data/current";
 import { formatTimestamp } from "./format";
 import { monthHref, selectedYear } from "./navigation";
-import { useRoute, type Route } from "./router";
+import { routeHref, useRoute, type Route } from "./router";
 import type { IndexDocument } from "./types";
 import { useAsync } from "./useAsync";
 
@@ -44,6 +44,13 @@ function Tabs({ route, index }: { route: Route; index?: IndexDocument }) {
           Apurar
         </a>
       )}
+      <a
+        href={routeHref({ view: "refresh" })}
+        className={view === "refresh" ? "is-current" : undefined}
+        aria-current={view === "refresh" ? "page" : undefined}
+      >
+        Atualizar
+      </a>
     </nav>
   );
 }

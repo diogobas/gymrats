@@ -1,4 +1,4 @@
-"""Refresh provisional rankings on schedule or manually, without closing months."""
+"""Refresh current rankings and automatically close completed months."""
 
 from __future__ import annotations
 
@@ -16,7 +16,8 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .collection.client import CollectorError, save_private
+from .close_month import validate_complete_preview
+from .collection.client import FIRST_COLLECTION_YEAR, CollectorError, save_private
 from .collection.service import CollectionService, SessionService
 from .core.models import Modality
 from .review.assemble import review, to_tables
@@ -31,33 +32,29 @@ TIMEZONE = "America/Sao_Paulo"
 def targets(
     repo: Repository, now: datetime, *, include_today=False
 ) -> list[tuple[str, date]]:
-    """Daily runs use complete days; explicit manual runs can include today."""
+    """Use complete days by default and open the new month on its first day."""
     today = now.astimezone(ZoneInfo(TIMEZONE)).date()
-    cutoff_day = today if include_today else today - timedelta(days=1)
-    if cutoff_day < date(2026, 1, 1):
-        return []
-    end = min(cutoff_day, date(2026, 12, 31))
-    closed = set(repo.months()) | set(repo.history(2026))
+    cutoff_day = today if include_today or today.day == 1 else today - timedelta(days=1)
+    closed = set(repo.months())
+    previews = set(repo.provisional_months())
     result = []
-    for number in range(1, end.month + 1):
-        month = f"2026-{number:02d}"
-        if month in closed:
-            continue
-        cutoff = min(end, date(2026, number, calendar.monthrange(2026, number)[1]))
-        if (
-            month in repo.provisional_months()
-            and repo.provisional_info(month)["data_through"] > cutoff.isoformat()
-        ):
-            # A manual snapshot may already include today's activities.
-            # A later daily job must not roll that snapshot back to yesterday.
-            continue
-        if (
-            cutoff.day == calendar.monthrange(2026, number)[1]
-            and cutoff < today
-            and month in repo.complete_provisional_months()
-        ):
-            continue
-        result.append((month, cutoff))
+    for year in range(FIRST_COLLECTION_YEAR, cutoff_day.year + 1):
+        closed.update(repo.history(year))
+        last_month = cutoff_day.month if year == cutoff_day.year else 12
+        for number in range(1, last_month + 1):
+            month = f"{year}-{number:02d}"
+            if month in closed:
+                continue
+            cutoff = min(
+                cutoff_day, date(year, number, calendar.monthrange(year, number)[1])
+            )
+            info = repo.provisional_info(month) if month in previews else {}
+            if info and info["data_through"] > cutoff.isoformat():
+                # A manual snapshot may already include today's activities.
+                continue
+            if cutoff == today and not include_today and info.get("partial_day"):
+                continue
+            result.append((month, cutoff))
     return result
 
 
@@ -78,6 +75,7 @@ def _write_all(changes: dict[Path, bytes]) -> None:
 
 def refresh(repo, site, private, session, *, now=None, include_today=False) -> list[dict]:
     now = now or datetime.now(UTC)
+    today = now.astimezone(ZoneInfo(TIMEZONE)).date()
     planned = targets(repo, now, include_today=include_today)
     if not planned:
         return []
@@ -88,24 +86,54 @@ def refresh(repo, site, private, session, *, now=None, include_today=False) -> l
         )
         staged = Repository(stage / "data")
         publisher = Publisher(staged, stage / "site")
+        tally = TallyService(staged, publisher)
         service = CollectionService(
             private,
             staged,
-            TallyService(staged, publisher),
+            tally,
             session=session,
             timezone=TIMEZONE,
         )
         reports = []
         updated = False
         for month, cutoff in planned:
+            closing = month < today.strftime("%Y-%m")
             old_path = staged.provisional_path(month)
             old = json.loads(old_path.read_text()) if old_path.exists() else None
             if old and old.get("provenance", {}).get("revision", 1) > 1:
                 raise CollectorError(
                     "Há correções manuais na prévia; revise antes de automatizar."
                 )
+            if (
+                closing
+                and old
+                and old.get("provenance", {}).get("automated")
+                and month in staged.complete_provisional_months()
+            ):
+                tables = validate_complete_preview(staged, month, old, today=today)
+                if tally.missing_months(month):
+                    raise CollectorError("Meses anteriores ausentes no acumulado.")
+                provenance = {**old["provenance"], "closed_via": "daily_refresh"}
+                provenance.pop("pending_review", None)
+                result = tally.commit(month, tables, provenance=provenance)
+                reports.append(
+                    dict(
+                        month=month,
+                        through=cutoff.isoformat(),
+                        closed=True,
+                        changed=True,
+                        pending_ties=bool(
+                            result.month.unresolved_ties or result.season.unresolved_ties
+                        ),
+                    )
+                )
+                updated = True
+                continue
             state = service.start(
-                month, True, through=cutoff, include_today=include_today
+                month,
+                not closing,
+                through=None if closing else cutoff,
+                include_today=cutoff == today,
             )
             while service.active:
                 time.sleep(0.1)
@@ -126,7 +154,9 @@ def refresh(repo, site, private, session, *, now=None, include_today=False) -> l
                 )
             stored = draft_from_dict(draft)
             tables = to_tables(review(stored.tables, staged.participants(), month=month))
-            baseline_months = [m for m in staged.published_months() if m <= month]
+            baseline_months = [
+                m for m in staged.published_months() if m[:4] == month[:4] and m <= month
+            ]
             if baseline_months:
                 baseline = staged.public_tables(baseline_months[-1])
                 if set(baseline.names(Modality.HUSTLE)) != set(
@@ -140,11 +170,10 @@ def refresh(repo, site, private, session, *, now=None, include_today=False) -> l
                 preview["month"]["unresolved_ties"]
                 or preview["season"]["unresolved_ties"]
             )
-            # Every automated result is a provisional snapshot. Preserve ties
-            # visibly instead of stopping daily collection; only closing needs
-            # a definitive order. Invalid source data still blocks above.
+            # Keep shared positions when the existing tiebreaks cannot separate them.
             unchanged = (
-                old is not None
+                not closing
+                and old is not None
                 and old.get("provenance", {}).get("automated")
                 and old["provenance"]["monthly_end"] == cutoff.isoformat()
                 and bool(old["provenance"].get("partial_day"))
@@ -164,15 +193,16 @@ def refresh(repo, site, private, session, *, now=None, include_today=False) -> l
                 dict(
                     month=month,
                     through=cutoff.isoformat(),
-                    pending_review=draft["pending_review"],
+                    closed=closing,
                     changed=not unchanged,
-                    **({"pending_ties": True} if pending_ties else {}),
+                    pending_ties=pending_ties,
                 )
             )
         # No official file changes until every planned month has passed validation.
         if updated:
             changes = {}
             for source, destination in (
+                (staged.root / "months", repo.root / "months"),
                 (staged.root / "previews", repo.root / "previews"),
                 (publisher.out_dir, Path(site)),
             ):
@@ -261,12 +291,12 @@ def main(argv=None):
             include_today=args.include_today,
         )
         for item in reports:
-            label = "aguardando fechamento" if item["pending_review"] else "em andamento"
+            label = "fechado" if item["closed"] else "em andamento"
             if item.get("pending_ties"):
-                label += "; empates pendentes na prévia"
+                label += ", com posições compartilhadas"
             print(f"{item['month']}: dados até {item['through']} ({label}).")
         if not reports:
-            print("Sem nova prévia elegível para o clube de 2026.")
+            print("Sem período elegível para atualização.")
         return 0
     except CollectorError as exc:
         print("Atualização não publicada: " + str(exc))

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T05:02:25+00:00",
+  "generated_at": "2026-12-08T03:36:37+00:00",
   "latest_month": "2026-12",
   "latest_completed_month": "2026-11",
   "latest_year": 2026,
@@ -170,7 +170,8 @@
       "year": 2026,
       "detail": true,
       "provisional": true,
-      "data_through": "2026-12-06"
+      "data_through": "2026-12-08",
+      "partial_day": true
     }
   ],
   "categories": [

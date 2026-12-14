@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "generated_at": "2026-12-13T05:02:22+00:00",
+  "generated_at": "2026-12-14T05:02:20+00:00",
   "ranked_count": 10,
   "standings": [
     {
@@ -14,116 +14,73 @@
         "calories": 1
       },
       "values": {
-        "hustle": 174.8,
-        "active_days": 11,
+        "hustle": 184.82,
+        "active_days": 12,
         "calories": {
-          "raw": 5658.0,
+          "raw": 6024.0,
           "bonus_applied": false,
-          "adjusted": 5658.0
+          "adjusted": 6024.0
         },
-        "distance_km": 3.14,
-        "duration_min": 910,
-        "duration_label": "15h10"
+        "distance_km": 31.68,
+        "duration_min": 960,
+        "duration_label": "16h00"
       },
       "tiebreak": null
     },
     {
       "position": 2,
       "name": "Lorrana",
-      "total": 6,
+      "total": 5,
       "positions": {
-        "hustle": 3,
+        "hustle": 2,
         "active_days": 1,
         "calories": 2
       },
       "values": {
-        "hustle": 156.12,
-        "active_days": 11,
+        "hustle": 164.17,
+        "active_days": 12,
         "calories": {
-          "raw": 4554.0,
+          "raw": 4900.0,
           "bonus_applied": true,
-          "adjusted": 5464.8
+          "adjusted": 5880.0
         },
         "distance_km": 10.46,
-        "duration_min": 897,
-        "duration_label": "14h57"
+        "duration_min": 937,
+        "duration_label": "15h37"
       },
       "tiebreak": null
     },
     {
       "position": 3,
       "name": "Isadora",
-      "total": 13,
+      "total": 10,
       "positions": {
-        "hustle": 5,
-        "active_days": 4,
-        "calories": 4
+        "hustle": 4,
+        "active_days": 3,
+        "calories": 3
       },
       "values": {
-        "hustle": 135.65,
-        "active_days": 10,
+        "hustle": 148.01,
+        "active_days": 11,
         "calories": {
-          "raw": 3968.0,
+          "raw": 4360.0,
           "bonus_applied": true,
-          "adjusted": 4761.6
+          "adjusted": 5232.0
         },
-        "distance_km": 4.45,
-        "duration_min": 766,
-        "duration_label": "12h46"
+        "distance_km": 6.13,
+        "duration_min": 830,
+        "duration_label": "13h50"
       },
-      "tiebreak": {
-        "tied_with": [
-          "Bruna"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Bruna": 2.48,
-          "Isadora": 4.45
-        },
-        "detail": "Empate em 13 pontos com Bruna. Desempatado por maior distância no mês: Isadora 4,45 km, Bruna 2,48 km."
-      }
+      "tiebreak": null
     },
     {
       "position": 4,
-      "name": "Bruna",
-      "total": 13,
-      "positions": {
-        "hustle": 4,
-        "active_days": 1,
-        "calories": 8
-      },
-      "values": {
-        "hustle": 145.26,
-        "active_days": 11,
-        "calories": {
-          "raw": 2865.0,
-          "bonus_applied": true,
-          "adjusted": 3438.0
-        },
-        "distance_km": 2.48,
-        "duration_min": 765,
-        "duration_label": "12h45"
-      },
-      "tiebreak": {
-        "tied_with": [
-          "Isadora"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Bruna": 2.48,
-          "Isadora": 4.45
-        },
-        "detail": "Empate em 13 pontos com Isadora. Desempatado por maior distância no mês: Isadora 4,45 km, Bruna 2,48 km."
-      }
-    },
-    {
-      "position": 5,
       "name": "Diogo",
-      "total": 14,
+      "total": 15,
       "positions": {
         "hustle": 6,
         "active_days": 5,
-        "calories": 3
+        "calories": 4
       },
       "values": {
         "hustle": 119.79,
@@ -140,11 +97,11 @@
       "tiebreak": null
     },
     {
-      "position": 6,
+      "position": 5,
       "name": "Ricardo",
-      "total": 15,
+      "total": 16,
       "positions": {
-        "hustle": 2,
+        "hustle": 3,
         "active_days": 8,
         "calories": 5
       },
@@ -160,7 +117,50 @@
         "duration_min": 342,
         "duration_label": "5h42"
       },
-      "tiebreak": null
+      "tiebreak": {
+        "tied_with": [
+          "Bruna"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Ricardo": 15.77,
+          "Bruna": 2.48
+        },
+        "detail": "Empate em 16 pontos com Bruna. Desempatado por maior distância no mês: Ricardo 15,77 km, Bruna 2,48 km."
+      }
+    },
+    {
+      "position": 6,
+      "name": "Bruna",
+      "total": 16,
+      "positions": {
+        "hustle": 5,
+        "active_days": 3,
+        "calories": 8
+      },
+      "values": {
+        "hustle": 145.26,
+        "active_days": 11,
+        "calories": {
+          "raw": 2865.0,
+          "bonus_applied": true,
+          "adjusted": 3438.0
+        },
+        "distance_km": 2.48,
+        "duration_min": 765,
+        "duration_label": "12h45"
+      },
+      "tiebreak": {
+        "tied_with": [
+          "Ricardo"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Ricardo": 15.77,
+          "Bruna": 2.48
+        },
+        "detail": "Empate em 16 pontos com Ricardo. Desempatado por maior distância no mês: Ricardo 15,77 km, Bruna 2,48 km."
+      }
     },
     {
       "position": 7,
@@ -299,5 +299,5 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2026-12-12"
+  "data_through": "2026-12-13"
 }

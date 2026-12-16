@@ -7,48 +7,48 @@
       "month": [
         {
           "name": "Lorrana",
-          "value": 13.0,
+          "value": 14.0,
+          "reported_position": 1
+        },
+        {
+          "name": "Arthur",
+          "value": 14.0,
           "reported_position": 1
         },
         {
           "name": "Bruna",
           "value": 13.0,
-          "reported_position": 1
-        },
-        {
-          "name": "Arthur",
-          "value": 13.0,
-          "reported_position": 1
+          "reported_position": 3
         },
         {
           "name": "Isadora",
-          "value": 12.0,
-          "reported_position": 4
+          "value": 13.0,
+          "reported_position": 3
         },
         {
           "name": "Diogo",
-          "value": 10.0,
+          "value": 11.0,
           "reported_position": 5
         },
         {
           "name": "Lorena",
-          "value": 8.0,
+          "value": 9.0,
           "reported_position": 6
         },
         {
           "name": "Ricardo",
-          "value": 7.0,
+          "value": 8.0,
           "reported_position": 7
         },
         {
           "name": "Laíssa",
-          "value": 7.0,
+          "value": 8.0,
           "reported_position": 7
         },
         {
           "name": "Túlio",
           "value": 7.0,
-          "reported_position": 7
+          "reported_position": 9
         },
         {
           "name": "William",
@@ -86,27 +86,27 @@
       "month": [
         {
           "name": "Arthur",
-          "value": 6521.0,
+          "value": 6881.0,
           "reported_position": 1
         },
         {
-          "name": "Diogo",
-          "value": 5641.0,
+          "name": "Ricardo",
+          "value": 6320.0,
           "reported_position": 2
         },
         {
           "name": "Lorrana",
-          "value": 5512.0,
+          "value": 6279.0,
           "reported_position": 3
         },
         {
-          "name": "Ricardo",
-          "value": 5493.0,
+          "name": "Diogo",
+          "value": 6161.0,
           "reported_position": 4
         },
         {
           "name": "Isadora",
-          "value": 4764.0,
+          "value": 5180.0,
           "reported_position": 5
         },
         {
@@ -116,7 +116,7 @@
         },
         {
           "name": "Lorena",
-          "value": 3515.0,
+          "value": 4008.0,
           "reported_position": 7
         },
         {
@@ -126,7 +126,7 @@
         },
         {
           "name": "Laíssa",
-          "value": 1833.0,
+          "value": 2295.0,
           "reported_position": 9
         },
         {
@@ -165,7 +165,7 @@
       "month": [
         {
           "name": "Diogo",
-          "value": 56.83,
+          "value": 82.58,
           "reported_position": 1
         },
         {
@@ -175,7 +175,7 @@
         },
         {
           "name": "Ricardo",
-          "value": 19.43,
+          "value": 22.28,
           "reported_position": 3
         },
         {
@@ -189,23 +189,23 @@
           "reported_position": 5
         },
         {
-          "name": "Lorrana",
-          "value": 10.46,
+          "name": "Laíssa",
+          "value": 10.7,
           "reported_position": 6
         },
         {
-          "name": "Laíssa",
-          "value": 8.37,
+          "name": "Lorrana",
+          "value": 10.46,
           "reported_position": 7
         },
         {
           "name": "Isadora",
-          "value": 6.13,
+          "value": 7.74,
           "reported_position": 8
         },
         {
           "name": "Lorena",
-          "value": 6.02,
+          "value": 6.68,
           "reported_position": 9
         },
         {
@@ -242,7 +242,7 @@
       "year": [
         {
           "name": "Diogo",
-          "value": 1932.99,
+          "value": 1958.74,
           "reported_position": 1
         },
         {
@@ -252,12 +252,12 @@
         },
         {
           "name": "Lorena",
-          "value": 693.06,
+          "value": 693.71,
           "reported_position": 3
         },
         {
           "name": "Isadora",
-          "value": 541.55,
+          "value": 543.16,
           "reported_position": 4
         },
         {
@@ -277,7 +277,7 @@
         },
         {
           "name": "Laíssa",
-          "value": 176.35,
+          "value": 178.68,
           "reported_position": 8
         },
         {
@@ -292,7 +292,7 @@
         },
         {
           "name": "Ricardo",
-          "value": 78.56,
+          "value": 81.41,
           "reported_position": 11
         },
         {
@@ -321,17 +321,17 @@
       "month": [
         {
           "name": "Lorrana",
-          "value": 1083.0,
+          "value": 1202.0,
           "reported_position": 1
         },
         {
           "name": "Arthur",
-          "value": 1049.0,
+          "value": 1125.0,
           "reported_position": 2
         },
         {
           "name": "Isadora",
-          "value": 904.0,
+          "value": 982.0,
           "reported_position": 3
         },
         {
@@ -341,17 +341,17 @@
         },
         {
           "name": "Diogo",
-          "value": 804.0,
+          "value": 864.0,
           "reported_position": 5
         },
         {
           "name": "Lorena",
-          "value": 749.0,
+          "value": 846.0,
           "reported_position": 6
         },
         {
           "name": "Laíssa",
-          "value": 564.0,
+          "value": 700.0,
           "reported_position": 7
         },
         {
@@ -361,7 +361,7 @@
         },
         {
           "name": "Ricardo",
-          "value": 412.0,
+          "value": 479.0,
           "reported_position": 9
         },
         {
@@ -398,27 +398,27 @@
       "year": [
         {
           "name": "Arthur",
-          "value": 21977.0,
+          "value": 22053.0,
           "reported_position": 1
+        },
+        {
+          "name": "Diogo",
+          "value": 21537.0,
+          "reported_position": 2
         },
         {
           "name": "Bruna",
           "value": 21513.0,
-          "reported_position": 2
-        },
-        {
-          "name": "Diogo",
-          "value": 21477.0,
           "reported_position": 3
         },
         {
           "name": "Isadora",
-          "value": 20729.0,
+          "value": 20807.0,
           "reported_position": 4
         },
         {
           "name": "Lorena",
-          "value": 17471.0,
+          "value": 17568.0,
           "reported_position": 5
         },
         {
@@ -433,12 +433,12 @@
         },
         {
           "name": "Lorrana",
-          "value": 12562.0,
+          "value": 12681.0,
           "reported_position": 8
         },
         {
           "name": "Laíssa",
-          "value": 12289.0,
+          "value": 12425.0,
           "reported_position": 9
         },
         {
@@ -463,7 +463,7 @@
         },
         {
           "name": "Ricardo",
-          "value": 1352.0,
+          "value": 1419.0,
           "reported_position": 14
         },
         {
@@ -476,43 +476,43 @@
     "hustle": {
       "month": [
         {
-          "name": "Arthur",
-          "value": 202.01,
+          "name": "Ricardo",
+          "value": 222.75,
           "reported_position": 1
         },
         {
-          "name": "Ricardo",
-          "value": 194.25,
+          "name": "Arthur",
+          "value": 215.68,
           "reported_position": 2
         },
         {
           "name": "Lorrana",
-          "value": 188.19,
+          "value": 210.69,
           "reported_position": 3
+        },
+        {
+          "name": "Isadora",
+          "value": 176.35,
+          "reported_position": 4
         },
         {
           "name": "Bruna",
           "value": 169.0,
-          "reported_position": 4
-        },
-        {
-          "name": "Isadora",
-          "value": 161.24,
           "reported_position": 5
         },
         {
-          "name": "Diogo",
-          "value": 132.71,
+          "name": "Lorena",
+          "value": 146.7,
           "reported_position": 6
         },
         {
-          "name": "Lorena",
-          "value": 129.41,
+          "name": "Diogo",
+          "value": 144.79,
           "reported_position": 7
         },
         {
           "name": "Laíssa",
-          "value": 107.95,
+          "value": 133.49,
           "reported_position": 8
         },
         {
@@ -557,9 +557,9 @@
     "source": "gymrats_api",
     "challenge_id": 2504035,
     "monthly_start": "2026-12-01",
-    "monthly_end": "2026-12-14",
+    "monthly_end": "2026-12-15",
     "annual_start": "2026-01-01",
-    "annual_end": "2026-12-14",
+    "annual_end": "2026-12-15",
     "revision": 1,
     "automated": true,
     "timezone": "America/Sao_Paulo"

@@ -1,31 +1,41 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "generated_at": "2026-12-15T05:02:35+00:00",
+  "generated_at": "2026-12-16T05:02:25+00:00",
   "ranked_count": 10,
   "standings": [
     {
       "position": 1,
       "name": "Arthur",
-      "total": 4,
+      "total": 5,
       "positions": {
-        "hustle": 1,
+        "hustle": 2,
         "active_days": 1,
         "calories": 2
       },
       "values": {
-        "hustle": 202.01,
-        "active_days": 13,
+        "hustle": 215.68,
+        "active_days": 14,
         "calories": {
-          "raw": 6521.0,
+          "raw": 6881.0,
           "bonus_applied": false,
-          "adjusted": 6521.0
+          "adjusted": 6881.0
         },
         "distance_km": 32.51,
-        "duration_min": 1049,
-        "duration_label": "17h29"
+        "duration_min": 1125,
+        "duration_label": "18h45"
       },
-      "tiebreak": null
+      "tiebreak": {
+        "tied_with": [
+          "Lorrana"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Arthur": 32.51,
+          "Lorrana": 10.46
+        },
+        "detail": "Empate em 5 pontos com Lorrana. Desempatado por maior distância no mês: Arthur 32,51 km, Lorrana 10,46 km."
+      }
     },
     {
       "position": 2,
@@ -37,49 +47,102 @@
         "calories": 1
       },
       "values": {
-        "hustle": 188.19,
-        "active_days": 13,
+        "hustle": 210.69,
+        "active_days": 14,
         "calories": {
-          "raw": 5512.0,
+          "raw": 6279.0,
           "bonus_applied": true,
-          "adjusted": 6614.4
+          "adjusted": 7534.8
         },
         "distance_km": 10.46,
-        "duration_min": 1083,
-        "duration_label": "18h03"
+        "duration_min": 1202,
+        "duration_label": "20h02"
       },
-      "tiebreak": null
+      "tiebreak": {
+        "tied_with": [
+          "Arthur"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Arthur": 32.51,
+          "Lorrana": 10.46
+        },
+        "detail": "Empate em 5 pontos com Arthur. Desempatado por maior distância no mês: Arthur 32,51 km, Lorrana 10,46 km."
+      }
     },
     {
       "position": 3,
-      "name": "Isadora",
-      "total": 12,
+      "name": "Ricardo",
+      "total": 11,
       "positions": {
-        "hustle": 5,
-        "active_days": 4,
+        "hustle": 1,
+        "active_days": 7,
         "calories": 3
       },
       "values": {
-        "hustle": 161.24,
-        "active_days": 12,
+        "hustle": 222.75,
+        "active_days": 8,
         "calories": {
-          "raw": 4764.0,
-          "bonus_applied": true,
-          "adjusted": 5716.8
+          "raw": 6320.0,
+          "bonus_applied": false,
+          "adjusted": 6320.0
         },
-        "distance_km": 6.13,
-        "duration_min": 904,
-        "duration_label": "15h04"
+        "distance_km": 22.28,
+        "duration_min": 479,
+        "duration_label": "7h59"
       },
-      "tiebreak": null
+      "tiebreak": {
+        "tied_with": [
+          "Isadora"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Ricardo": 22.28,
+          "Isadora": 7.74
+        },
+        "detail": "Empate em 11 pontos com Isadora. Desempatado por maior distância no mês: Ricardo 22,28 km, Isadora 7,74 km."
+      }
     },
     {
       "position": 4,
-      "name": "Bruna",
-      "total": 13,
+      "name": "Isadora",
+      "total": 11,
       "positions": {
         "hustle": 4,
-        "active_days": 1,
+        "active_days": 3,
+        "calories": 4
+      },
+      "values": {
+        "hustle": 176.35,
+        "active_days": 13,
+        "calories": {
+          "raw": 5180.0,
+          "bonus_applied": true,
+          "adjusted": 6216.0
+        },
+        "distance_km": 7.74,
+        "duration_min": 982,
+        "duration_label": "16h22"
+      },
+      "tiebreak": {
+        "tied_with": [
+          "Ricardo"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Ricardo": 22.28,
+          "Isadora": 7.74
+        },
+        "detail": "Empate em 11 pontos com Ricardo. Desempatado por maior distância no mês: Ricardo 22,28 km, Isadora 7,74 km."
+      }
+    },
+    {
+      "position": 5,
+      "name": "Bruna",
+      "total": 16,
+      "positions": {
+        "hustle": 5,
+        "active_days": 3,
         "calories": 8
       },
       "values": {
@@ -97,82 +160,82 @@
       "tiebreak": null
     },
     {
-      "position": 5,
-      "name": "Ricardo",
-      "total": 14,
+      "position": 6,
+      "name": "Diogo",
+      "total": 17,
       "positions": {
-        "hustle": 2,
-        "active_days": 7,
+        "hustle": 7,
+        "active_days": 5,
         "calories": 5
       },
       "values": {
-        "hustle": 194.25,
-        "active_days": 7,
+        "hustle": 144.79,
+        "active_days": 11,
         "calories": {
-          "raw": 5493.0,
+          "raw": 6161.0,
           "bonus_applied": false,
-          "adjusted": 5493.0
+          "adjusted": 6161.0
         },
-        "distance_km": 19.43,
-        "duration_min": 412,
-        "duration_label": "6h52"
-      },
-      "tiebreak": null
-    },
-    {
-      "position": 6,
-      "name": "Diogo",
-      "total": 15,
-      "positions": {
-        "hustle": 6,
-        "active_days": 5,
-        "calories": 4
-      },
-      "values": {
-        "hustle": 132.71,
-        "active_days": 10,
-        "calories": {
-          "raw": 5641.0,
-          "bonus_applied": false,
-          "adjusted": 5641.0
-        },
-        "distance_km": 56.83,
-        "duration_min": 804,
-        "duration_label": "13h24"
+        "distance_km": 82.58,
+        "duration_min": 864,
+        "duration_label": "14h24"
       },
       "tiebreak": null
     },
     {
       "position": 7,
       "name": "Lorena",
-      "total": 20,
+      "total": 18,
       "positions": {
-        "hustle": 7,
+        "hustle": 6,
         "active_days": 6,
-        "calories": 7
+        "calories": 6
       },
       "values": {
-        "hustle": 129.41,
-        "active_days": 8,
+        "hustle": 146.7,
+        "active_days": 9,
         "calories": {
-          "raw": 3515.0,
+          "raw": 4008.0,
           "bonus_applied": true,
-          "adjusted": 4218.0
+          "adjusted": 4809.6
         },
-        "distance_km": 6.02,
-        "duration_min": 749,
-        "duration_label": "12h29"
+        "distance_km": 6.68,
+        "duration_min": 846,
+        "duration_label": "14h06"
       },
       "tiebreak": null
     },
     {
       "position": 8,
+      "name": "Laíssa",
+      "total": 24,
+      "positions": {
+        "hustle": 8,
+        "active_days": 7,
+        "calories": 9
+      },
+      "values": {
+        "hustle": 133.49,
+        "active_days": 8,
+        "calories": {
+          "raw": 2295.0,
+          "bonus_applied": true,
+          "adjusted": 2754.0
+        },
+        "distance_km": 10.7,
+        "duration_min": 700,
+        "duration_label": "11h40"
+      },
+      "tiebreak": null
+    },
+    {
+      "position": 9,
       "name": "Túlio",
-      "total": 22,
+      "total": 25,
       "positions": {
         "hustle": 9,
-        "active_days": 7,
-        "calories": 6
+        "active_days": 9,
+        "calories": 7
       },
       "values": {
         "hustle": 96.16,
@@ -185,29 +248,6 @@
         "distance_km": 12.69,
         "duration_min": 541,
         "duration_label": "9h01"
-      },
-      "tiebreak": null
-    },
-    {
-      "position": 9,
-      "name": "Laíssa",
-      "total": 24,
-      "positions": {
-        "hustle": 8,
-        "active_days": 7,
-        "calories": 9
-      },
-      "values": {
-        "hustle": 107.95,
-        "active_days": 7,
-        "calories": {
-          "raw": 1833.0,
-          "bonus_applied": true,
-          "adjusted": 2199.6
-        },
-        "distance_km": 8.37,
-        "duration_min": 564,
-        "duration_label": "9h24"
       },
       "tiebreak": null
     },
@@ -259,5 +299,5 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2026-12-14"
+  "data_through": "2026-12-15"
 }

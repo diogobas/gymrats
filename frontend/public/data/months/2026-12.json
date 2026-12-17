@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "generated_at": "2026-12-16T05:02:25+00:00",
+  "generated_at": "2026-12-17T05:02:26+00:00",
   "ranked_count": 10,
   "standings": [
     {
@@ -14,16 +14,16 @@
         "calories": 2
       },
       "values": {
-        "hustle": 215.68,
-        "active_days": 14,
+        "hustle": 234.26,
+        "active_days": 15,
         "calories": {
-          "raw": 6881.0,
+          "raw": 7484.0,
           "bonus_applied": false,
-          "adjusted": 6881.0
+          "adjusted": 7484.0
         },
         "distance_km": 32.51,
-        "duration_min": 1125,
-        "duration_label": "18h45"
+        "duration_min": 1221,
+        "duration_label": "20h21"
       },
       "tiebreak": {
         "tied_with": [
@@ -47,16 +47,16 @@
         "calories": 1
       },
       "values": {
-        "hustle": 210.69,
-        "active_days": 14,
+        "hustle": 229.66,
+        "active_days": 15,
         "calories": {
-          "raw": 6279.0,
+          "raw": 6785.0,
           "bonus_applied": true,
-          "adjusted": 7534.8
+          "adjusted": 8142.0
         },
         "distance_km": 10.46,
-        "duration_min": 1202,
-        "duration_label": "20h02"
+        "duration_min": 1317,
+        "duration_label": "21h57"
       },
       "tiebreak": {
         "tied_with": [
@@ -80,16 +80,16 @@
         "calories": 3
       },
       "values": {
-        "hustle": 222.75,
-        "active_days": 8,
+        "hustle": 252.75,
+        "active_days": 9,
         "calories": {
-          "raw": 6320.0,
+          "raw": 7162.0,
           "bonus_applied": false,
-          "adjusted": 6320.0
+          "adjusted": 7162.0
         },
-        "distance_km": 22.28,
-        "duration_min": 479,
-        "duration_label": "7h59"
+        "distance_km": 25.27,
+        "duration_min": 546,
+        "duration_label": "9h06"
       },
       "tiebreak": {
         "tied_with": [
@@ -97,10 +97,10 @@
         ],
         "resolved_by": "distance",
         "comparison": {
-          "Ricardo": 22.28,
-          "Isadora": 7.74
+          "Ricardo": 25.27,
+          "Isadora": 9.48
         },
-        "detail": "Empate em 11 pontos com Isadora. Desempatado por maior distância no mês: Ricardo 22,28 km, Isadora 7,74 km."
+        "detail": "Empate em 11 pontos com Isadora. Desempatado por maior distância no mês: Ricardo 25,27 km, Isadora 9,48 km."
       }
     },
     {
@@ -113,16 +113,16 @@
         "calories": 4
       },
       "values": {
-        "hustle": 176.35,
-        "active_days": 13,
+        "hustle": 191.01,
+        "active_days": 14,
         "calories": {
-          "raw": 5180.0,
+          "raw": 5580.0,
           "bonus_applied": true,
-          "adjusted": 6216.0
+          "adjusted": 6696.0
         },
-        "distance_km": 7.74,
-        "duration_min": 982,
-        "duration_label": "16h22"
+        "distance_km": 9.48,
+        "duration_min": 1073,
+        "duration_label": "17h53"
       },
       "tiebreak": {
         "tied_with": [
@@ -130,10 +130,10 @@
         ],
         "resolved_by": "distance",
         "comparison": {
-          "Ricardo": 22.28,
-          "Isadora": 7.74
+          "Ricardo": 25.27,
+          "Isadora": 9.48
         },
-        "detail": "Empate em 11 pontos com Ricardo. Desempatado por maior distância no mês: Ricardo 22,28 km, Isadora 7,74 km."
+        "detail": "Empate em 11 pontos com Ricardo. Desempatado por maior distância no mês: Ricardo 25,27 km, Isadora 9,48 km."
       }
     },
     {
@@ -146,41 +146,51 @@
         "calories": 8
       },
       "values": {
-        "hustle": 169.0,
-        "active_days": 13,
+        "hustle": 177.18,
+        "active_days": 14,
         "calories": {
-          "raw": 3479.0,
+          "raw": 3629.0,
           "bonus_applied": true,
-          "adjusted": 4174.8
+          "adjusted": 4354.8
         },
-        "distance_km": 2.48,
-        "duration_min": 892,
-        "duration_label": "14h52"
+        "distance_km": 3.37,
+        "duration_min": 950,
+        "duration_label": "15h50"
       },
       "tiebreak": null
     },
     {
       "position": 6,
       "name": "Diogo",
-      "total": 17,
+      "total": 18,
       "positions": {
-        "hustle": 7,
+        "hustle": 8,
         "active_days": 5,
         "calories": 5
       },
       "values": {
-        "hustle": 144.79,
-        "active_days": 11,
+        "hustle": 152.32,
+        "active_days": 12,
         "calories": {
-          "raw": 6161.0,
+          "raw": 6404.0,
           "bonus_applied": false,
-          "adjusted": 6161.0
+          "adjusted": 6404.0
         },
         "distance_km": 82.58,
-        "duration_min": 864,
-        "duration_label": "14h24"
+        "duration_min": 903,
+        "duration_label": "15h03"
       },
-      "tiebreak": null
+      "tiebreak": {
+        "tied_with": [
+          "Lorena"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Lorena": 8.03,
+          "Diogo": 82.58
+        },
+        "detail": "Empate em 18 pontos com Lorena. Desempatado por maior distância no mês: Diogo 82,58 km, Lorena 8,03 km."
+      }
     },
     {
       "position": 7,
@@ -192,39 +202,49 @@
         "calories": 6
       },
       "values": {
-        "hustle": 146.7,
-        "active_days": 9,
+        "hustle": 170.77,
+        "active_days": 10,
         "calories": {
-          "raw": 4008.0,
+          "raw": 4730.0,
           "bonus_applied": true,
-          "adjusted": 4809.6
+          "adjusted": 5676.0
         },
-        "distance_km": 6.68,
-        "duration_min": 846,
-        "duration_label": "14h06"
+        "distance_km": 8.03,
+        "duration_min": 995,
+        "duration_label": "16h35"
       },
-      "tiebreak": null
+      "tiebreak": {
+        "tied_with": [
+          "Diogo"
+        ],
+        "resolved_by": "distance",
+        "comparison": {
+          "Lorena": 8.03,
+          "Diogo": 82.58
+        },
+        "detail": "Empate em 18 pontos com Diogo. Desempatado por maior distância no mês: Diogo 82,58 km, Lorena 8,03 km."
+      }
     },
     {
       "position": 8,
       "name": "Laíssa",
-      "total": 24,
+      "total": 23,
       "positions": {
-        "hustle": 8,
+        "hustle": 7,
         "active_days": 7,
         "calories": 9
       },
       "values": {
-        "hustle": 133.49,
-        "active_days": 8,
+        "hustle": 153.21,
+        "active_days": 9,
         "calories": {
-          "raw": 2295.0,
+          "raw": 2698.0,
           "bonus_applied": true,
-          "adjusted": 2754.0
+          "adjusted": 3237.6
         },
-        "distance_km": 10.7,
-        "duration_min": 700,
-        "duration_label": "11h40"
+        "distance_km": 14.4,
+        "duration_min": 802,
+        "duration_label": "13h22"
       },
       "tiebreak": null
     },
@@ -299,5 +319,5 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2026-12-15"
+  "data_through": "2026-12-16"
 }

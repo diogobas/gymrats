@@ -562,8 +562,6 @@
     "annual_end": "2026-12-17",
     "revision": 1,
     "automated": true,
-    "timezone": "America/Sao_Paulo",
-    "partial_day": true,
-    "collected_at": "2026-12-18T02:07:45+00:00"
+    "timezone": "America/Sao_Paulo"
   }
 }

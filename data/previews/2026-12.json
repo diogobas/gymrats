@@ -7,47 +7,47 @@
       "month": [
         {
           "name": "Lorrana",
-          "value": 15.0,
+          "value": 16.0,
           "reported_position": 1
         },
         {
           "name": "Arthur",
-          "value": 15.0,
+          "value": 16.0,
           "reported_position": 1
         },
         {
           "name": "Bruna",
-          "value": 14.0,
+          "value": 15.0,
           "reported_position": 3
         },
         {
           "name": "Isadora",
-          "value": 14.0,
+          "value": 15.0,
           "reported_position": 3
         },
         {
           "name": "Diogo",
-          "value": 12.0,
+          "value": 13.0,
           "reported_position": 5
         },
         {
           "name": "Lorena",
-          "value": 10.0,
+          "value": 11.0,
           "reported_position": 6
         },
         {
           "name": "Ricardo",
-          "value": 9.0,
+          "value": 10.0,
           "reported_position": 7
         },
         {
           "name": "Laíssa",
           "value": 9.0,
-          "reported_position": 7
+          "reported_position": 8
         },
         {
           "name": "Túlio",
-          "value": 7.0,
+          "value": 8.0,
           "reported_position": 9
         },
         {
@@ -86,42 +86,42 @@
       "month": [
         {
           "name": "Arthur",
-          "value": 7484.0,
+          "value": 8009.0,
           "reported_position": 1
         },
         {
           "name": "Ricardo",
-          "value": 7162.0,
+          "value": 7973.0,
           "reported_position": 2
         },
         {
           "name": "Lorrana",
-          "value": 6785.0,
+          "value": 7490.0,
           "reported_position": 3
         },
         {
           "name": "Diogo",
-          "value": 6404.0,
+          "value": 6746.0,
           "reported_position": 4
         },
         {
           "name": "Isadora",
-          "value": 5580.0,
+          "value": 5951.0,
           "reported_position": 5
         },
         {
-          "name": "Lorena",
-          "value": 4730.0,
+          "name": "Túlio",
+          "value": 5390.0,
           "reported_position": 6
         },
         {
-          "name": "Túlio",
-          "value": 4503.0,
+          "name": "Lorena",
+          "value": 5026.0,
           "reported_position": 7
         },
         {
           "name": "Bruna",
-          "value": 3629.0,
+          "value": 3847.0,
           "reported_position": 8
         },
         {
@@ -175,17 +175,17 @@
         },
         {
           "name": "Ricardo",
-          "value": 25.27,
+          "value": 28.5,
           "reported_position": 3
+        },
+        {
+          "name": "Túlio",
+          "value": 15.97,
+          "reported_position": 4
         },
         {
           "name": "Laíssa",
           "value": 14.4,
-          "reported_position": 4
-        },
-        {
-          "name": "Túlio",
-          "value": 12.69,
           "reported_position": 5
         },
         {
@@ -210,7 +210,7 @@
         },
         {
           "name": "Bruna",
-          "value": 3.37,
+          "value": 4.42,
           "reported_position": 10
         },
         {
@@ -267,12 +267,12 @@
         },
         {
           "name": "Túlio",
-          "value": 348.77,
+          "value": 352.05,
           "reported_position": 6
         },
         {
           "name": "Bruna",
-          "value": 212.7,
+          "value": 213.75,
           "reported_position": 7
         },
         {
@@ -292,7 +292,7 @@
         },
         {
           "name": "Ricardo",
-          "value": 84.41,
+          "value": 87.63,
           "reported_position": 11
         },
         {
@@ -321,32 +321,32 @@
       "month": [
         {
           "name": "Lorrana",
-          "value": 1317.0,
+          "value": 1438.0,
           "reported_position": 1
         },
         {
           "name": "Arthur",
-          "value": 1221.0,
+          "value": 1309.0,
           "reported_position": 2
         },
         {
           "name": "Isadora",
-          "value": 1073.0,
+          "value": 1144.0,
           "reported_position": 3
         },
         {
           "name": "Lorena",
-          "value": 995.0,
+          "value": 1066.0,
           "reported_position": 4
         },
         {
           "name": "Bruna",
-          "value": 950.0,
+          "value": 999.0,
           "reported_position": 5
         },
         {
           "name": "Diogo",
-          "value": 903.0,
+          "value": 968.0,
           "reported_position": 6
         },
         {
@@ -355,13 +355,13 @@
           "reported_position": 7
         },
         {
-          "name": "Ricardo",
-          "value": 546.0,
+          "name": "Túlio",
+          "value": 627.0,
           "reported_position": 8
         },
         {
-          "name": "Túlio",
-          "value": 541.0,
+          "name": "Ricardo",
+          "value": 612.0,
           "reported_position": 9
         },
         {
@@ -398,27 +398,27 @@
       "year": [
         {
           "name": "Arthur",
-          "value": 22149.0,
+          "value": 22237.0,
           "reported_position": 1
         },
         {
           "name": "Diogo",
-          "value": 21576.0,
+          "value": 21641.0,
           "reported_position": 2
         },
         {
           "name": "Bruna",
-          "value": 21571.0,
+          "value": 21620.0,
           "reported_position": 3
         },
         {
           "name": "Isadora",
-          "value": 20898.0,
+          "value": 20969.0,
           "reported_position": 4
         },
         {
           "name": "Lorena",
-          "value": 17717.0,
+          "value": 17788.0,
           "reported_position": 5
         },
         {
@@ -428,12 +428,12 @@
         },
         {
           "name": "Túlio",
-          "value": 13258.0,
+          "value": 13344.0,
           "reported_position": 7
         },
         {
           "name": "Lorrana",
-          "value": 12796.0,
+          "value": 12917.0,
           "reported_position": 8
         },
         {
@@ -463,7 +463,7 @@
         },
         {
           "name": "Ricardo",
-          "value": 1486.0,
+          "value": 1552.0,
           "reported_position": 14
         },
         {
@@ -477,47 +477,47 @@
       "month": [
         {
           "name": "Ricardo",
-          "value": 252.75,
+          "value": 285.0,
           "reported_position": 1
         },
         {
-          "name": "Arthur",
-          "value": 234.26,
+          "name": "Lorrana",
+          "value": 252.69,
           "reported_position": 2
         },
         {
-          "name": "Lorrana",
-          "value": 229.66,
+          "name": "Arthur",
+          "value": 250.57,
           "reported_position": 3
         },
         {
           "name": "Isadora",
-          "value": 191.01,
+          "value": 203.8,
           "reported_position": 4
         },
         {
           "name": "Bruna",
-          "value": 177.18,
+          "value": 187.68,
           "reported_position": 5
         },
         {
           "name": "Lorena",
-          "value": 170.77,
+          "value": 183.61,
           "reported_position": 6
+        },
+        {
+          "name": "Diogo",
+          "value": 163.98,
+          "reported_position": 7
         },
         {
           "name": "Laíssa",
           "value": 153.21,
-          "reported_position": 7
-        },
-        {
-          "name": "Diogo",
-          "value": 152.32,
           "reported_position": 8
         },
         {
           "name": "Túlio",
-          "value": 96.16,
+          "value": 111.4,
           "reported_position": 9
         },
         {
@@ -557,11 +557,13 @@
     "source": "gymrats_api",
     "challenge_id": 2504035,
     "monthly_start": "2026-12-01",
-    "monthly_end": "2026-12-16",
+    "monthly_end": "2026-12-17",
     "annual_start": "2026-01-01",
-    "annual_end": "2026-12-16",
+    "annual_end": "2026-12-17",
     "revision": 1,
     "automated": true,
-    "timezone": "America/Sao_Paulo"
+    "timezone": "America/Sao_Paulo",
+    "partial_day": true,
+    "collected_at": "2026-12-18T02:07:45+00:00"
   }
 }

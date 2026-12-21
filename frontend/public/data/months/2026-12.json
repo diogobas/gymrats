@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "generated_at": "2026-12-20T05:02:41+00:00",
+  "generated_at": "2026-12-21T05:02:33+00:00",
   "ranked_count": 10,
   "standings": [
     {
@@ -14,16 +14,16 @@
         "calories": 2
       },
       "values": {
-        "hustle": 284.8,
-        "active_days": 18,
+        "hustle": 298.81,
+        "active_days": 19,
         "calories": {
-          "raw": 9218.0,
+          "raw": 10079.0,
           "bonus_applied": false,
-          "adjusted": 9218.0
+          "adjusted": 10079.0
         },
-        "distance_km": 85.07,
-        "duration_min": 1494,
-        "duration_label": "24h54"
+        "distance_km": 88.6,
+        "duration_min": 1572,
+        "duration_label": "26h12"
       },
       "tiebreak": null
     },
@@ -37,16 +37,16 @@
         "calories": 1
       },
       "values": {
-        "hustle": 273.42,
-        "active_days": 17,
+        "hustle": 282.76,
+        "active_days": 18,
         "calories": {
-          "raw": 8284.0,
+          "raw": 8659.0,
           "bonus_applied": true,
-          "adjusted": 9940.8
+          "adjusted": 10390.8
         },
         "distance_km": 12.04,
-        "duration_min": 1574,
-        "duration_label": "26h14"
+        "duration_min": 1620,
+        "duration_label": "27h00"
       },
       "tiebreak": null
     },
@@ -60,16 +60,16 @@
         "calories": 3
       },
       "values": {
-        "hustle": 307.75,
-        "active_days": 11,
+        "hustle": 310.54,
+        "active_days": 12,
         "calories": {
-          "raw": 8711.0,
+          "raw": 9348.0,
           "bonus_applied": false,
-          "adjusted": 8711.0
+          "adjusted": 9348.0
         },
-        "distance_km": 30.78,
-        "duration_min": 683,
-        "duration_label": "11h23"
+        "distance_km": 33.48,
+        "duration_min": 756,
+        "duration_label": "12h36"
       },
       "tiebreak": {
         "tied_with": [
@@ -77,10 +77,10 @@
         ],
         "resolved_by": "distance",
         "comparison": {
-          "Ricardo": 30.78,
+          "Ricardo": 33.48,
           "Isadora": 9.48
         },
-        "detail": "Empate em 11 pontos com Isadora. Desempatado por maior distância no mês: Ricardo 30,78 km, Isadora 9,48 km."
+        "detail": "Empate em 11 pontos com Isadora. Desempatado por maior distância no mês: Ricardo 33,48 km, Isadora 9,48 km."
       }
     },
     {
@@ -110,10 +110,10 @@
         ],
         "resolved_by": "distance",
         "comparison": {
-          "Ricardo": 30.78,
+          "Ricardo": 33.48,
           "Isadora": 9.48
         },
-        "detail": "Empate em 11 pontos com Ricardo. Desempatado por maior distância no mês: Ricardo 30,78 km, Isadora 9,48 km."
+        "detail": "Empate em 11 pontos com Ricardo. Desempatado por maior distância no mês: Ricardo 33,48 km, Isadora 9,48 km."
       }
     },
     {
@@ -279,5 +279,5 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2026-12-19"
+  "data_through": "2026-12-20"
 }

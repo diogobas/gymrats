@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "generated_at": "2026-12-23T05:02:28+00:00",
+  "generated_at": "2026-12-24T05:02:37+00:00",
   "ranked_count": 10,
   "standings": [
     {
@@ -14,48 +14,71 @@
         "calories": 1
       },
       "values": {
-        "hustle": 325.83,
-        "active_days": 20,
+        "hustle": 339.63,
+        "active_days": 21,
         "calories": {
-          "raw": 9771.0,
+          "raw": 10076.0,
           "bonus_applied": true,
-          "adjusted": 11725.2
+          "adjusted": 12091.2
         },
         "distance_km": 12.04,
-        "duration_min": 1864,
-        "duration_label": "31h04"
+        "duration_min": 1949,
+        "duration_label": "32h29"
       },
       "tiebreak": null
     },
     {
       "position": 2,
       "name": "Arthur",
-      "total": 6,
+      "total": 5,
       "positions": {
-        "hustle": 3,
+        "hustle": 2,
         "active_days": 1,
         "calories": 2
       },
       "values": {
-        "hustle": 304.98,
-        "active_days": 20,
+        "hustle": 322.38,
+        "active_days": 21,
         "calories": {
-          "raw": 10509.0,
+          "raw": 11082.0,
           "bonus_applied": false,
-          "adjusted": 10509.0
+          "adjusted": 11082.0
         },
         "distance_km": 101.42,
-        "duration_min": 1612,
-        "duration_label": "26h52"
+        "duration_min": 1705,
+        "duration_label": "28h25"
       },
       "tiebreak": null
     },
     {
       "position": 3,
-      "name": "Ricardo",
-      "total": 12,
+      "name": "Isadora",
+      "total": 11,
       "positions": {
-        "hustle": 2,
+        "hustle": 4,
+        "active_days": 3,
+        "calories": 4
+      },
+      "values": {
+        "hustle": 259.49,
+        "active_days": 19,
+        "calories": {
+          "raw": 7620.0,
+          "bonus_applied": true,
+          "adjusted": 9144.0
+        },
+        "distance_km": 16.21,
+        "duration_min": 1437,
+        "duration_label": "23h57"
+      },
+      "tiebreak": null
+    },
+    {
+      "position": 4,
+      "name": "Ricardo",
+      "total": 13,
+      "positions": {
+        "hustle": 3,
         "active_days": 7,
         "calories": 3
       },
@@ -71,57 +94,14 @@
         "duration_min": 771,
         "duration_label": "12h51"
       },
-      "tiebreak": {
-        "tied_with": [
-          "Isadora"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Ricardo": 34.19,
-          "Isadora": 13.85
-        },
-        "detail": "Empate em 12 pontos com Isadora. Desempatado por maior distância no mês: Ricardo 34,19 km, Isadora 13,85 km."
-      }
-    },
-    {
-      "position": 4,
-      "name": "Isadora",
-      "total": 12,
-      "positions": {
-        "hustle": 5,
-        "active_days": 3,
-        "calories": 4
-      },
-      "values": {
-        "hustle": 245.71,
-        "active_days": 18,
-        "calories": {
-          "raw": 7242.0,
-          "bonus_applied": true,
-          "adjusted": 8690.4
-        },
-        "distance_km": 13.85,
-        "duration_min": 1366,
-        "duration_label": "22h46"
-      },
-      "tiebreak": {
-        "tied_with": [
-          "Ricardo"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Ricardo": 34.19,
-          "Isadora": 13.85
-        },
-        "detail": "Empate em 12 pontos com Ricardo. Desempatado por maior distância no mês: Ricardo 34,19 km, Isadora 13,85 km."
-      }
+      "tiebreak": null
     },
     {
       "position": 5,
       "name": "Lorena",
-      "total": 14,
+      "total": 15,
       "positions": {
-        "hustle": 4,
+        "hustle": 5,
         "active_days": 5,
         "calories": 5
       },
@@ -149,16 +129,16 @@
         "calories": 8
       },
       "values": {
-        "hustle": 214.93,
-        "active_days": 17,
+        "hustle": 229.29,
+        "active_days": 18,
         "calories": {
-          "raw": 4344.0,
+          "raw": 4613.0,
           "bonus_applied": true,
-          "adjusted": 5212.8
+          "adjusted": 5535.6
         },
         "distance_km": 5.72,
-        "duration_min": 1127,
-        "duration_label": "18h47"
+        "duration_min": 1204,
+        "duration_label": "20h04"
       },
       "tiebreak": null
     },
@@ -187,6 +167,29 @@
     },
     {
       "position": 8,
+      "name": "Laíssa",
+      "total": 23,
+      "positions": {
+        "hustle": 7,
+        "active_days": 7,
+        "calories": 9
+      },
+      "values": {
+        "hustle": 213.15,
+        "active_days": 13,
+        "calories": {
+          "raw": 3754.0,
+          "bonus_applied": true,
+          "adjusted": 4504.8
+        },
+        "distance_km": 20.5,
+        "duration_min": 1112,
+        "duration_label": "18h32"
+      },
+      "tiebreak": null
+    },
+    {
+      "position": 9,
       "name": "Túlio",
       "total": 24,
       "positions": {
@@ -195,61 +198,18 @@
         "calories": 6
       },
       "values": {
-        "hustle": 155.32,
-        "active_days": 11,
-        "calories": {
-          "raw": 7865.0,
-          "bonus_applied": false,
-          "adjusted": 7865.0
-        },
-        "distance_km": 24.85,
-        "duration_min": 893,
-        "duration_label": "14h53"
-      },
-      "tiebreak": {
-        "tied_with": [
-          "Laíssa"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Laíssa": 19.24,
-          "Túlio": 24.85
-        },
-        "detail": "Empate em 24 pontos com Laíssa. Desempatado por maior distância no mês: Túlio 24,85 km, Laíssa 19,24 km."
-      }
-    },
-    {
-      "position": 9,
-      "name": "Laíssa",
-      "total": 24,
-      "positions": {
-        "hustle": 7,
-        "active_days": 8,
-        "calories": 9
-      },
-      "values": {
-        "hustle": 199.05,
+        "hustle": 164.29,
         "active_days": 12,
         "calories": {
-          "raw": 3518.0,
-          "bonus_applied": true,
-          "adjusted": 4221.6
+          "raw": 8130.0,
+          "bonus_applied": false,
+          "adjusted": 8130.0
         },
-        "distance_km": 19.24,
-        "duration_min": 1039,
-        "duration_label": "17h19"
+        "distance_km": 24.85,
+        "duration_min": 943,
+        "duration_label": "15h43"
       },
-      "tiebreak": {
-        "tied_with": [
-          "Túlio"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Laíssa": 19.24,
-          "Túlio": 24.85
-        },
-        "detail": "Empate em 24 pontos com Túlio. Desempatado por maior distância no mês: Túlio 24,85 km, Laíssa 19,24 km."
-      }
+      "tiebreak": null
     },
     {
       "position": 10,
@@ -299,5 +259,5 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2026-12-22"
+  "data_through": "2026-12-23"
 }

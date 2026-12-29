@@ -266,6 +266,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     key = os.environ.pop("GYMRATS_ARCHIVE_KEY", "")
     session_json = os.environ.pop("GYMRATS_SESSION_JSON", "")
+    exit_code = 0
     try:
         if args.archive and not key:
             raise CollectorError("Configure o secret GYMRATS_ARCHIVE_KEY.")
@@ -297,14 +298,13 @@ def main(argv=None):
             print(f"{item['month']}: dados até {item['through']} ({label}).")
         if not reports:
             print("Sem período elegível para atualização.")
-        return 0
     except CollectorError as exc:
         print("Atualização não publicada: " + str(exc))
-        return 1
+        exit_code = 1
     except (OSError, ValueError, KeyError, TypeError):
         # Credentials and remote payloads are never included in error output.
         print("Atualização não publicada. Verifique sessão e rascunhos no admin local.")
-        return 1
+        exit_code = 1
     finally:
         (args.private / "session.json").unlink(missing_ok=True)
         if args.archive and key:
@@ -312,7 +312,8 @@ def main(argv=None):
                 seal_captures(args.private, args.archive, key)
             except (CollectorError, OSError):
                 print("Falha ao criptografar respostas; publicação cancelada.")
-                return 1
+                exit_code = 1
+    return exit_code
 
 
 if __name__ == "__main__":

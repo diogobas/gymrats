@@ -616,6 +616,35 @@ def test_expired_session_cleanup_and_safe_error(tmp_path, monkeypatch, capsys):
     assert secret not in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("unexpected_failure", [False, True])
+def test_archive_failure_fails_workflow_without_suppressing_unexpected_error(
+    tmp_path, monkeypatch, capsys, unexpected_failure
+):
+    monkeypatch.setenv(
+        "GYMRATS_SESSION_JSON", json.dumps({"token": "token", "signature": "sig"})
+    )
+    monkeypatch.setenv("GYMRATS_ARCHIVE_KEY", "test-key")
+
+    def run_refresh(*args, **kwargs):
+        if unexpected_failure:
+            raise RuntimeError("unexpected refresh failure")
+        return []
+
+    def fail_to_archive(private, output, key):
+        assert not (private / "session.json").exists()
+        raise OSError("archive write failed")
+
+    monkeypatch.setattr("gymrats.refresh_daily.refresh", run_refresh)
+    monkeypatch.setattr("gymrats.refresh_daily.seal_captures", fail_to_archive)
+    argv = ["--private", str(tmp_path), "--archive", str(tmp_path / "captures.gpg")]
+    if unexpected_failure:
+        with pytest.raises(RuntimeError, match="unexpected refresh failure"):
+            main(argv)
+    else:
+        assert main(argv) == 1
+    assert "Falha ao criptografar respostas" in capsys.readouterr().out
+
+
 def test_final_copy_failure_restores_all_files(synthetic, monkeypatch):
     from gymrats.refresh_daily import _write_all
 

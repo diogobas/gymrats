@@ -350,6 +350,44 @@ def test_changed_participants_do_not_replace_the_site(synthetic, monkeypatch):
     assert before_files(repo, site) == before
 
 
+@pytest.mark.parametrize("identity", [3, 4])
+def test_new_participant_requires_a_binding_for_the_collected_account(
+    synthetic, monkeypatch, identity
+):
+    repo, site, private = synthetic
+    repo.write_participants([*repo.participants(), Participant("Ludimilla")])
+    (repo.root / "collection-accounts.json").write_text(
+        json.dumps({"participants": {account_key(3): "Ludimilla"}})
+    )
+    now = datetime(2026, 10, 28, 15, 0, tzinfo=UTC)
+    session, _ = fake_session(private, monkeypatch, now)
+    transport = session.transport
+
+    def with_new_participant(path, **kwargs):
+        response = transport(path, **kwargs)
+        if path.endswith("/rankings"):
+            response["data"].append(
+                {
+                    "account": {"id": identity, "full_name": "Ludimilla"},
+                    "score": "0",
+                    "rank": 3,
+                }
+            )
+        return response
+
+    session.transport = with_new_participant
+    if identity == 4:
+        before = before_files(repo, site)
+        with pytest.raises(CollectorError, match="Participantes mudaram"):
+            refresh(repo, site, private, session, now=now)
+        assert before_files(repo, site) == before
+    else:
+        assert refresh(repo, site, private, session, now=now)[0]["changed"]
+        month = json.loads((site / "months/2026-10.json").read_text())
+        assert [row["name"] for row in month["standings"]] == ["Arthur", "Diogo"]
+        assert [row["name"] for row in month["excluded"]] == ["Ludimilla"]
+
+
 @pytest.mark.parametrize("duplicate_present", [True, False])
 def test_account_bindings_survive_profile_rename_and_duplicate_removal(
     synthetic, monkeypatch, duplicate_present

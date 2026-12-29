@@ -159,8 +159,12 @@ def refresh(repo, site, private, session, *, now=None, include_today=False) -> l
             ]
             if baseline_months:
                 baseline = staged.public_tables(baseline_months[-1])
-                if set(baseline.names(Modality.HUSTLE)) != set(
-                    tables.names(Modality.HUSTLE)
+                previous_names = set(baseline.names(Modality.HUSTLE))
+                collected_names = set(tables.names(Modality.HUSTLE))
+                added_names = collected_names - previous_names
+                if previous_names - collected_names or (
+                    added_names
+                    and added_names - service.bound_participant_names(state["id"])
                 ):
                     raise CollectorError(
                         "Participantes mudaram; confira cadastro e coleta no admin."

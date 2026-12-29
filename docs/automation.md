@@ -241,6 +241,10 @@ continuam bloqueando a publicação, com mês, tipo e quantidade de problemas no
 log, sem divulgar nomes privados ou respostas da API. Os detalhes ficam no
 artefato criptografado.
 
+A atualização aceita a entrada de um participante quando a conta coletada está
+vinculada explicitamente em `collection-accounts.json`. Se um participante
+sumir em relação à apuração anterior, a atualização exige conferência.
+
 Coleta incompleta, nomes novos, participantes divergentes, dados inconsistentes,
 correções manuais ou falha de publicação interrompem o job. A versão anterior
 do site permanece disponível. Consulte a execução no Actions para identificar

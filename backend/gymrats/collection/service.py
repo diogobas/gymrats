@@ -23,7 +23,7 @@ from ..core.models import Modality, Period
 from ..review.assemble import review, to_tables
 from ..review.models import DraftRow, DraftTable
 from ..storage.schema import draft_from_dict, draft_to_dict, tally_result_to_dict
-from .accounts import AccountBindings
+from .accounts import AccountBindings, account_key
 from .client import (
     APP_VERSION,
     DEFAULT_CHALLENGE_ID,
@@ -483,6 +483,14 @@ class CollectionService:
         if len(seen) != 7:
             raise CollectorError("São necessários sete rankings.")
         return review(tables, self.repo.participants(), month=manifest["month"])
+
+    def bound_participant_names(self, run):
+        """Return the explicit bindings for accounts present in the hustle capture."""
+        capture = read(self.folder(run) / "month-points.json")
+        keys = {account_key(row["account"]["id"]) for row in capture["response"]["data"]}
+        return {
+            name for key, name in AccountBindings(self.repo).names.items() if key in keys
+        }
 
     def load_draft(self, run):
         with self.lock:

@@ -43,7 +43,7 @@ async function filesUnder(dir: string): Promise<string[]> {
   });
   return entries
     .filter((entry) => entry.isFile())
-    .map((entry) => join(entry.parentPath ?? entry.path, entry.name));
+    .map((entry) => join(entry.parentPath, entry.name));
 }
 
 /** Concatenate the whole build, so nothing hides in a lazily loaded chunk. */

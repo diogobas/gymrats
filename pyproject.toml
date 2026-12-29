@@ -6,19 +6,12 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-# The API and OCR layers are added in later steps. The tally core has no
-# runtime dependencies at all -- that is the point of the layering.
+# The tally core has no runtime dependencies. The API is optional.
 api = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
     "python-multipart>=0.0.12",
     "pydantic-settings>=2.6",
-]
-ocr = [
-    "pytesseract>=0.3.13",
-    "opencv-python-headless>=4.10",
-    "numpy>=2.0",
-    "pillow>=11.0",
 ]
 
 [dependency-groups]

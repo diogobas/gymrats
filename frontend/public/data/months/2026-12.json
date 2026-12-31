@@ -1,17 +1,40 @@
 {
   "schema_version": 1,
   "month": "2026-12",
-  "generated_at": "2026-12-31T05:02:32+00:00",
+  "generated_at": "2026-12-31T19:36:06+00:00",
   "ranked_count": 11,
   "standings": [
     {
       "position": 1,
-      "name": "Arthur",
-      "total": 3,
+      "name": "Lorrana",
+      "total": 4,
       "positions": {
-        "hustle": 1,
+        "hustle": 2,
         "active_days": 1,
         "calories": 1
+      },
+      "values": {
+        "hustle": 411.77,
+        "active_days": 27,
+        "calories": {
+          "raw": 12506.0,
+          "bonus_applied": true,
+          "adjusted": 15007.2
+        },
+        "distance_km": 12.04,
+        "duration_min": 2315,
+        "duration_label": "38h35"
+      },
+      "tiebreak": null
+    },
+    {
+      "position": 2,
+      "name": "Arthur",
+      "total": 5,
+      "positions": {
+        "hustle": 1,
+        "active_days": 2,
+        "calories": 2
       },
       "values": {
         "hustle": 419.69,
@@ -28,60 +51,27 @@
       "tiebreak": null
     },
     {
-      "position": 2,
-      "name": "Lorrana",
-      "total": 5,
-      "positions": {
-        "hustle": 2,
-        "active_days": 1,
-        "calories": 2
-      },
-      "values": {
-        "hustle": 395.48,
-        "active_days": 26,
-        "calories": {
-          "raw": 12079.0,
-          "bonus_applied": true,
-          "adjusted": 14494.8
-        },
-        "distance_km": 12.04,
-        "duration_min": 2226,
-        "duration_label": "37h06"
-      },
-      "tiebreak": null
-    },
-    {
       "position": 3,
       "name": "Isadora",
-      "total": 11,
+      "total": 10,
       "positions": {
         "hustle": 4,
-        "active_days": 3,
+        "active_days": 2,
         "calories": 4
       },
       "values": {
-        "hustle": 339.12,
-        "active_days": 25,
+        "hustle": 353.31,
+        "active_days": 26,
         "calories": {
-          "raw": 10030.0,
+          "raw": 10408.0,
           "bonus_applied": true,
-          "adjusted": 12036.0
+          "adjusted": 12489.6
         },
-        "distance_km": 25.08,
-        "duration_min": 1844,
-        "duration_label": "30h44"
+        "distance_km": 27.39,
+        "duration_min": 1917,
+        "duration_label": "31h57"
       },
-      "tiebreak": {
-        "tied_with": [
-          "Lorena"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Lorena": 23.3,
-          "Isadora": 25.08
-        },
-        "detail": "Empate em 11 pontos com Lorena. Desempatado por maior distância no mês: Isadora 25,08 km, Lorena 23,30 km."
-      }
+      "tiebreak": null
     },
     {
       "position": 4,
@@ -104,17 +94,7 @@
         "duration_min": 2078,
         "duration_label": "34h38"
       },
-      "tiebreak": {
-        "tied_with": [
-          "Isadora"
-        ],
-        "resolved_by": "distance",
-        "comparison": {
-          "Lorena": 23.3,
-          "Isadora": 25.08
-        },
-        "detail": "Empate em 11 pontos com Isadora. Desempatado por maior distância no mês: Isadora 25,08 km, Lorena 23,30 km."
-      }
+      "tiebreak": null
     },
     {
       "position": 5,
@@ -126,16 +106,16 @@
         "calories": 8
       },
       "values": {
-        "hustle": 287.75,
-        "active_days": 22,
+        "hustle": 308.82,
+        "active_days": 24,
         "calories": {
-          "raw": 5863.0,
+          "raw": 6361.0,
           "bonus_applied": true,
-          "adjusted": 7035.6
+          "adjusted": 7633.2
         },
-        "distance_km": 7.75,
-        "duration_min": 1530,
-        "duration_label": "25h30"
+        "distance_km": 11.99,
+        "duration_min": 1649,
+        "duration_label": "27h29"
       },
       "tiebreak": null
     },
@@ -172,16 +152,16 @@
         "calories": 5
       },
       "values": {
-        "hustle": 219.3,
-        "active_days": 15,
+        "hustle": 232.59,
+        "active_days": 16,
         "calories": {
-          "raw": 10733.0,
+          "raw": 11346.0,
           "bonus_applied": false,
-          "adjusted": 10733.0
+          "adjusted": 11346.0
         },
-        "distance_km": 36.06,
-        "duration_min": 1274,
-        "duration_label": "21h14"
+        "distance_km": 38.52,
+        "duration_min": 1349,
+        "duration_label": "22h29"
       },
       "tiebreak": null
     },
@@ -195,16 +175,16 @@
         "calories": 7
       },
       "values": {
-        "hustle": 181.65,
-        "active_days": 17,
+        "hustle": 190.74,
+        "active_days": 18,
         "calories": {
-          "raw": 7542.0,
+          "raw": 8120.0,
           "bonus_applied": false,
-          "adjusted": 7542.0
+          "adjusted": 8120.0
         },
-        "distance_km": 106.97,
-        "duration_min": 1123,
-        "duration_label": "18h43"
+        "distance_km": 113.24,
+        "duration_min": 1166,
+        "duration_label": "19h26"
       },
       "tiebreak": null
     },
@@ -218,16 +198,16 @@
         "calories": 9
       },
       "values": {
-        "hustle": 259.88,
-        "active_days": 16,
+        "hustle": 294.02,
+        "active_days": 17,
         "calories": {
-          "raw": 4541.0,
+          "raw": 5081.0,
           "bonus_applied": true,
-          "adjusted": 5449.2
+          "adjusted": 6097.2
         },
-        "distance_km": 23.86,
-        "duration_min": 1352,
-        "duration_label": "22h32"
+        "distance_km": 26.77,
+        "duration_min": 1528,
+        "duration_label": "25h28"
       },
       "tiebreak": null
     },
@@ -241,26 +221,26 @@
         "calories": 10
       },
       "values": {
-        "hustle": 40.07,
-        "active_days": 3,
+        "hustle": 53.31,
+        "active_days": 4,
         "calories": {
-          "raw": 1320.0,
+          "raw": 1810.0,
           "bonus_applied": true,
-          "adjusted": 1584.0
+          "adjusted": 2172.0
         },
-        "distance_km": 7.18,
-        "duration_min": 213,
-        "duration_label": "3h33"
+        "distance_km": 9.58,
+        "duration_min": 284,
+        "duration_label": "4h44"
       },
       "tiebreak": null
     },
     {
       "position": 11,
       "name": "William",
-      "total": 32,
+      "total": 33,
       "positions": {
         "hustle": 11,
-        "active_days": 10,
+        "active_days": 11,
         "calories": 11
       },
       "values": {
@@ -302,5 +282,6 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2026-12-30"
+  "data_through": "2026-12-31",
+  "partial_day": true
 }

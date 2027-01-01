@@ -32,7 +32,6 @@ EXPECTED = [
 def test_all_nine_months_are_detailed_and_reachable():
     index = json.loads((ROOT / "frontend/public/data/index.json").read_text())
     assert REPO.months_of(2026)[:9] == MONTHS
-    assert index["latest_completed_month"] == REPO.months_of(2026)[-1]
     assert [
         (m["month"], m["detail"])
         for m in index["months"]
@@ -118,16 +117,16 @@ def test_original_history_and_known_source_differences_are_preserved():
 
 
 def test_report_defaults_to_latest_snapshot_and_respects_selected_cutoff(capsys):
+    latest_month = REPO.published_months()[-1]
     assert report_main(["--data", str(REPO.root)]) == 0
     latest = capsys.readouterr().out
-    assert f"CLASSIFICAÇÃO — {REPO.published_months()[-1]}" in latest
-    assert ("PRÉVIA PROVISÓRIA" in latest) == (
-        REPO.published_months()[-1] in REPO.provisional_months()
-    )
-    assert "PONTOS CORRIDOS — 2026" in latest
+    assert f"CLASSIFICAÇÃO — {latest_month}" in latest
+    assert ("PRÉVIA PROVISÓRIA" in latest) == (latest_month in REPO.provisional_months())
+    assert f"PONTOS CORRIDOS — {latest_month[:4]}" in latest
     assert report_main(["--data", str(REPO.root), "--month", "2026-06"]) == 0
     june = capsys.readouterr().out
     assert "CLASSIFICAÇÃO — 2026-06" in june
+    assert "PONTOS CORRIDOS — 2026" in june
 
 
 def test_current_snapshots_are_published_as_provisional_without_closing_months():
@@ -150,6 +149,8 @@ def test_current_snapshots_are_published_as_provisional_without_closing_months()
         assert month["provisional"] is True
         assert month["data_through"] == cutoff
     assert index["latest_month"] == REPO.published_months()[-1]
+    assert index["latest_completed_month"] == REPO.months()[-1]
+    assert index["years"] == list(REPO.years())
     assert bool(index["months"][-1].get("provisional")) == (
         index["latest_month"] in pending
     )
@@ -174,8 +175,6 @@ def test_original_october_snapshot_remains_a_frozen_regression():
 
 def test_imported_december_2025_and_confirmed_bonuses():
     site = ROOT / "frontend/public/data"
-    index = json.loads((site / "index.json").read_text())
-    assert index["years"] == [2024, 2025, 2026]
     assert REPO.months_of(2025) == tuple(f"2025-{m:02d}" for m in range(1, 13))
     doc = json.loads((site / "months/2025-12.json").read_text())
     assert doc["ranked_count"] == 11

@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
+    "dev:desafio": "vite --config desafio/vite.config.ts",
+    "build:desafio": "tsc --project desafio/tsconfig.json && vite build --config desafio/vite.config.ts",
     "dev:local": "VITE_APP_MODE=local vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",

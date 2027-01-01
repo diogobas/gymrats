@@ -250,6 +250,10 @@ que denuncia é o app ter posto aquela linha em primeiro, e 3 não vir primeiro.
 A API é fina de propósito: as rotas validam, chamam uma coisa e serializam. Se
 uma delas ganhar uma segunda decisão, essa decisão é de outra camada.
 
+## Novo desafio
+
+O [placar do desafio convidado](docs/desafio.md) tem build próprio dentro deste repositório e publicação no Cloudflare Pages.
+
 ## CI / CD
 
 Os workflows ficam em `.github/workflows/`.

@@ -108,6 +108,7 @@ export interface RankingCategory {
 }
 
 export interface IndexDocument {
+  challenge_name?: string;
   categories?: RankingCategory[];
   schema_version: number;
   generated_at: string;

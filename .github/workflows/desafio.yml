@@ -1,0 +1,109 @@
+name: Atualizar novo desafio
+
+on:
+  schedule:
+    - cron: '7 0 * * *'
+      timezone: America/Sao_Paulo
+  workflow_dispatch:
+    inputs:
+      include_today:
+        description: Incluir as atividades do dia atual
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desafio-cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/master' && vars.GYMRATS_DESAFIO_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: desafio
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.GYMRATS_DESAFIO_CF_ACCOUNT }}
+      DESAFIO_PAGES_PROJECT: ${{ vars.GYMRATS_DESAFIO_PAGES_PROJECT }}
+      DESAFIO_R2_BUCKET: ${{ vars.GYMRATS_DESAFIO_R2_BUCKET }}
+      PYTHONPATH: backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Validar destinos do novo desafio
+        shell: bash
+        run: |
+          [[ "$DESAFIO_PAGES_PROJECT" =~ ^[a-z0-9][a-z0-9-]+[a-z0-9]$ ]]
+          [[ "$DESAFIO_R2_BUCKET" =~ ^[a-z0-9][a-z0-9-]+[a-z0-9]$ ]]
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]]
+          printf 'DESAFIO_STATE=%s/gymrats-desafio-state.json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Ler histórico privado
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.GYMRATS_DESAFIO_R2_TOKEN }}
+        run: |
+          npx --yes wrangler@4.169.0 r2 object get "$DESAFIO_R2_BUCKET/snapshots.json" \
+            --file="$DESAFIO_STATE" --remote
+          test -s "$DESAFIO_STATE"
+          cp "$DESAFIO_STATE" "$DESAFIO_STATE.previous"
+      - name: Coletar e apurar
+        env:
+          GYMRATS_DESAFIO_SESSION_JSON: ${{ secrets.GYMRATS_DESAFIO_SESSION_JSON }}
+          DESAFIO_CONFIG: ${{ secrets.GYMRATS_DESAFIO_CONFIG_JSON }}
+          INCLUDE_TODAY: ${{ inputs.include_today }}
+        shell: bash
+        run: |
+          umask 077
+          config="$RUNNER_TEMP/gymrats-desafio-config.json"
+          printf '%s\n' "$DESAFIO_CONFIG" > "$config"
+          args=(--config "$config" --state "$DESAFIO_STATE" --require-results)
+          if [[ "$INCLUDE_TODAY" == "true" ]]; then args+=(--include-today); fi
+          python -m gymrats.desafio.refresh "${args[@]}"
+      - run: npm ci --prefix frontend
+      - run: npm run build:desafio --prefix frontend
+      - name: Registrar novos recortes no R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.GYMRATS_DESAFIO_R2_TOKEN }}
+        run: |
+          if ! cmp -s "$DESAFIO_STATE" "$DESAFIO_STATE.previous"; then
+            npx --yes wrangler@4.169.0 r2 object put "$DESAFIO_R2_BUCKET/snapshots.json" \
+              --file="$DESAFIO_STATE" --content-type=application/json --remote
+          fi
+      - name: Verificar a versão publicada
+        id: release
+        working-directory: frontend/dist-desafio
+        shell: bash
+        run: |
+          digest=$(find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          jq -n --arg digest "$digest" '{digest: $digest}' > release.json
+          published=$(curl -fsS --max-time 20 -A 'GymRats desafio deployment check' \
+            "https://$DESAFIO_PAGES_PROJECT.pages.dev/release.json" | jq -r '.digest' || true)
+          if [[ "$published" != "$digest" ]]; then
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publicar no Cloudflare Pages
+        if: steps.release.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.GYMRATS_DESAFIO_PAGES_TOKEN }}
+        run: |
+          npx --yes wrangler@4.169.0 pages deploy frontend/dist-desafio \
+            --project-name="$DESAFIO_PAGES_PROJECT" --branch=master
+      - name: Conferir a publicação
+        shell: bash
+        run: |
+          site="https://$DESAFIO_PAGES_PROJECT.pages.dev"
+          digest=$(jq -r '.digest' frontend/dist-desafio/release.json)
+          curl -fsS --retry 4 --retry-all-errors --max-time 20 -A 'GymRats desafio deployment check' \
+            "$site/release.json?build=$digest" | jq -e --arg digest "$digest" '.digest == $digest'
+          curl -fsS --retry 4 --retry-all-errors --max-time 20 -A 'GymRats desafio deployment check' \
+            "$site/data/index.json?build=$digest" | jq -e '.months | length > 0'

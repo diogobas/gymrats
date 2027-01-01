@@ -91,6 +91,10 @@ jobs:
         working-directory: frontend
         run: npm test
 
+      - name: Build do desafio separado
+        working-directory: frontend
+        run: npm run build:desafio
+
       # Offline API fixtures: no backend process or private GymRats session.
       - name: admin flow in desktop and mobile Chrome
         working-directory: frontend

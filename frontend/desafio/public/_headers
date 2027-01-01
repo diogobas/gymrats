@@ -1,0 +1,6 @@
+/data/*
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+/release.json
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff

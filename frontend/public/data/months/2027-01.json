@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "month": "2027-01",
+  "generated_at": "2027-01-01T19:39:11+00:00",
+  "ranked_count": 1,
+  "standings": [
+    {
+      "position": 1,
+      "name": "Ludimilla",
+      "total": 3,
+      "positions": {
+        "hustle": 1,
+        "active_days": 1,
+        "calories": 1
+      },
+      "values": {
+        "hustle": 15.81,
+        "active_days": 1,
+        "calories": {
+          "raw": 697.0,
+          "bonus_applied": true,
+          "adjusted": 836.4
+        },
+        "distance_km": 4.59,
+        "duration_min": 79,
+        "duration_label": "1h19"
+      },
+      "tiebreak": null
+    }
+  ],
+  "excluded": [
+    {
+      "name": "João",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Diogo",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Túlio",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Ricardo",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Arthur",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "William",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Lorena",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Lorrana",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Nathane",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Isadora",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Laíssa",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Andressa",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Paula",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Rayza",
+      "reason": "zero_hustle"
+    },
+    {
+      "name": "Bruna",
+      "reason": "zero_hustle"
+    }
+  ],
+  "unresolved_ties": [],
+  "provisional": true,
+  "data_through": "2027-01-01",
+  "partial_day": true
+}

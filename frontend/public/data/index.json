@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T19:36:06+00:00",
-  "latest_month": "2026-12",
-  "latest_completed_month": "2026-11",
-  "latest_year": 2026,
+  "generated_at": "2027-01-01T19:39:11+00:00",
+  "latest_month": "2027-01",
+  "latest_completed_month": "2026-12",
+  "latest_year": 2027,
   "years": [
     2024,
     2025,
-    2026
+    2026,
+    2027
   ],
   "months": [
     {
@@ -168,9 +169,14 @@
     {
       "month": "2026-12",
       "year": 2026,
+      "detail": true
+    },
+    {
+      "month": "2027-01",
+      "year": 2027,
       "detail": true,
       "provisional": true,
-      "data_through": "2026-12-31",
+      "data_through": "2027-01-01",
       "partial_day": true
     }
   ],

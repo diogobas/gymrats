@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "month": "2027-01",
-  "generated_at": "2027-01-01T19:39:11+00:00",
-  "ranked_count": 1,
+  "generated_at": "2027-01-02T05:02:26+00:00",
+  "ranked_count": 4,
   "standings": [
     {
       "position": 1,
@@ -26,15 +26,80 @@
         "duration_label": "1h19"
       },
       "tiebreak": null
+    },
+    {
+      "position": 2,
+      "name": "Diogo",
+      "total": 5,
+      "positions": {
+        "hustle": 2,
+        "active_days": 1,
+        "calories": 2
+      },
+      "values": {
+        "hustle": 12.18,
+        "active_days": 1,
+        "calories": {
+          "raw": 423.0,
+          "bonus_applied": false,
+          "adjusted": 423.0
+        },
+        "distance_km": 28.97,
+        "duration_min": 60,
+        "duration_label": "1h00"
+      },
+      "tiebreak": null
+    },
+    {
+      "position": 3,
+      "name": "Arthur",
+      "total": 7,
+      "positions": {
+        "hustle": 3,
+        "active_days": 1,
+        "calories": 3
+      },
+      "values": {
+        "hustle": 10.37,
+        "active_days": 1,
+        "calories": {
+          "raw": 356.0,
+          "bonus_applied": false,
+          "adjusted": 356.0
+        },
+        "distance_km": 16.29,
+        "duration_min": 51,
+        "duration_label": "0h51"
+      },
+      "tiebreak": null
+    },
+    {
+      "position": 4,
+      "name": "Lorena",
+      "total": 9,
+      "positions": {
+        "hustle": 4,
+        "active_days": 1,
+        "calories": 4
+      },
+      "values": {
+        "hustle": 8.55,
+        "active_days": 1,
+        "calories": {
+          "raw": 200.0,
+          "bonus_applied": true,
+          "adjusted": 240.0
+        },
+        "distance_km": 1.2,
+        "duration_min": 48,
+        "duration_label": "0h48"
+      },
+      "tiebreak": null
     }
   ],
   "excluded": [
     {
       "name": "João",
-      "reason": "zero_hustle"
-    },
-    {
-      "name": "Diogo",
       "reason": "zero_hustle"
     },
     {
@@ -46,15 +111,7 @@
       "reason": "zero_hustle"
     },
     {
-      "name": "Arthur",
-      "reason": "zero_hustle"
-    },
-    {
       "name": "William",
-      "reason": "zero_hustle"
-    },
-    {
-      "name": "Lorena",
       "reason": "zero_hustle"
     },
     {
@@ -92,6 +149,5 @@
   ],
   "unresolved_ties": [],
   "provisional": true,
-  "data_through": "2027-01-01",
-  "partial_day": true
+  "data_through": "2027-01-01"
 }
